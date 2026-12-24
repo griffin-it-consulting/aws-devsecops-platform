@@ -18,6 +18,38 @@ Plataforma reutilizable para validar, empaquetar y preparar la entrega de aplica
 
 **Estado de entrega:** implementación y distribución candidatas con validación local. La firma sin claves y el despliegue real requieren aceptación adicional. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md)
 
+## Arquitectura
+
+![Workspace local, GitHub Actions y cuenta AWS del comprador](architecture/diagrams/high-level.png)
+
+El workspace valida configuración, ejecuta controles y genera el ZIP. GitHub Actions define CI, seguridad y aprobaciones. En AWS, Bootstrap administra estado y federación OIDC; una raíz independiente administra registro, red, ECS y registros opcionales.
+
+[Diagramas editables](architecture/diagrams/README.md) · [Pipeline](architecture/diagrams/devsecops-pipeline.svg) · [Identidad OIDC](architecture/diagrams/identity-oidc.svg)
+
+## Inicio rápido
+
+Usa Python 3.10–3.14 desde la raíz del repositorio o del ZIP extraído.
+
+**PowerShell**
+
+```powershell
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m devsecops configure --profile professional
+.\.venv\Scripts\python.exe -m devsecops validate
+```
+
+**Bash**
+
+```bash
+bash scripts/install.sh
+.venv/bin/python -m devsecops configure --profile professional
+.venv/bin/python -m devsecops validate
+```
+
+Con el entorno virtual activo, `python -m devsecops install --into PATH --dry-run` permite revisar la incorporación de un repositorio Python/Docker antes de modificarlo.
+
+[Inicio rápido completo](QUICKSTART.md) · [Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Despliegue autorizado](docs/DEPLOYMENT.md)
+
 ## Valor para el negocio
 
 Para responsables de ingeniería, equipos de plataforma y consultores que buscan un contrato común entre repositorios, controles y entrega.
@@ -46,14 +78,6 @@ Para comprobar un ZIP antes de extraerlo, solicita el hash al responsable de la 
 python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
 ~~~
 
-## Arquitectura
-
-![Workspace local, GitHub Actions y cuenta AWS del comprador](architecture/diagrams/high-level.png)
-
-El workspace valida configuración, ejecuta controles y genera el ZIP. GitHub Actions define CI, seguridad y aprobaciones. En AWS, Bootstrap administra estado y federación OIDC; una raíz independiente administra registro, red, ECS y registros opcionales.
-
-[Diagramas editables](architecture/diagrams/README.md) · [Pipeline](architecture/diagrams/devsecops-pipeline.svg) · [Identidad OIDC](architecture/diagrams/identity-oidc.svg)
-
 ## Capacidades y perfiles
 
 - CLI y lanzadores Windows/Linux, esquema estricto e integración de repositorios con vista previa.
@@ -72,30 +96,6 @@ Los perfiles empiezan en Development Mode con recursos cloud desactivados. Se ad
 
 [Configuración](docs/CONFIGURATION.md) · [Versiones y hashes](versions.lock) · [Costos](COST-ESTIMATION.md)
 
-## Inicio rápido
-
-Usa Python 3.10–3.14 desde la raíz del repositorio o del ZIP extraído.
-
-**PowerShell**
-
-```powershell
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m devsecops configure --profile professional
-.\.venv\Scripts\python.exe -m devsecops validate
-```
-
-**Bash**
-
-```bash
-bash scripts/install.sh
-.venv/bin/python -m devsecops configure --profile professional
-.venv/bin/python -m devsecops validate
-```
-
-Con el entorno virtual activo, `python -m devsecops install --into PATH --dry-run` permite revisar la incorporación de un repositorio Python/Docker antes de modificarlo.
-
-[Inicio rápido completo](QUICKSTART.md) · [Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Despliegue autorizado](docs/DEPLOYMENT.md)
-
 ## Seguridad y validación
 
 **En cada cambio:** GitHub Actions ejecuta 12 pruebas Python, planes Terraform simulados y políticas en Linux y Windows, además de los analizadores de seguridad. [Ver los resultados](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
@@ -110,6 +110,9 @@ El instalador Windows fue ejercitado. El instalador Linux, la firma sin claves, 
 
 ## Mapa del repositorio
 
+<details>
+<summary><b>Ver las carpetas</b></summary>
+
 | Ruta | Contenido |
 | --- | --- |
 | [devsecops](devsecops/) | CLI, configuración, instalación y empaquetado |
@@ -118,9 +121,18 @@ El instalador Windows fue ejercitado. El instalador Linux, la firma sin claves, 
 | [examples](examples/) | API de referencia y Dockerfile |
 | [docs](docs/) | Configuración, operación y alcance comercial |
 
+</details>
+
 ## Entrega y consultas comerciales
 
 [Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+
+[Descargar candidato v1.0.0](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Alcance comercial](docs/COMMERCIAL.md) · [Estado de licencia](LICENSE)
+
+Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. Licencia, implementación, precio y soporte se acuerdan por separado; el repositorio no incluye un servicio gestionado ni un SLA.
+
+<details>
+<summary><b>Qué incluye y qué falta acordar</b></summary>
 
 El candidato v1.0.0 proporciona código y documentación para evaluar una estandarización de entrega.
 
@@ -133,11 +145,9 @@ El candidato v1.0.0 proporciona código y documentación para evaluar una estand
 
 **Ruta de evaluación:** validar localmente → revisar la incorporación con `--dry-run` → inspeccionar evidencia y configuración → acordar una integración AWS controlada.
 
-[Descargar candidato v1.0.0](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Alcance comercial](docs/COMMERCIAL.md) · [Estado de licencia](LICENSE)
-
 Los archivos de cada release son versiones fijas; la rama principal puede contener documentación posterior. La distribución comercial requiere una licencia aprobada por el propietario.
 
-Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. Licencia, implementación, precio y soporte se acuerdan por separado; el repositorio no incluye un servicio gestionado ni un SLA.
+</details>
 
 ## Autor y credenciales
 

@@ -18,6 +18,36 @@ A reusable DevSecOps platform for teams that need to validate, package and deliv
 
 **Delivery status:** locally validated implementation and distribution candidate. Keyless signing and live AWS deployment await acceptance. [Engineering evidence](FINAL-ENGINEERING-REPORT.md)
 
+## Architecture
+
+The workspace validates configuration, executes local checks and creates the distribution ZIP. GitHub Actions runs reusable CI and security checks and coordinates future approval. In the buyer’s AWS account, a bootstrap stack owns S3 state and OIDC federation. A separate workload stack owns the optional registry, network, ECS service and logging resources.
+
+![High-level architecture across the local workspace, GitHub Actions, and the buyer’s AWS account](architecture/diagrams/high-level.png)
+
+Follow the [delivery pipeline](architecture/diagrams/devsecops-pipeline.svg), [identity and OIDC](architecture/diagrams/identity-oidc.svg), or [AWS infrastructure](architecture/diagrams/aws-infrastructure.svg) through the [architecture guide and editable sources](architecture/diagrams/README.md).
+
+## Quick start
+
+Use Python 3.10–3.14. From the extracted ZIP or repository root, choose the instructions for your environment.
+
+**Windows PowerShell**
+
+```powershell
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m devsecops configure --profile professional
+.\.venv\Scripts\python.exe -m devsecops validate
+```
+
+**Linux Bash**
+
+```bash
+bash scripts/install.sh
+.venv/bin/python -m devsecops configure --profile professional
+.venv/bin/python -m devsecops validate
+```
+
+To preview changes to an existing Python/Docker worktree, use `python -m devsecops install --into PATH --dry-run` with the virtual environment active. For tooling and checks see the [full quick start](QUICKSTART.md). Future AWS use follows the separate [authorized deployment guide](docs/DEPLOYMENT.md).
+
 ## Business value
 
 For engineering leads, platform teams and consultants standardizing how software moves from a repository to a buyer-operated AWS account. One configuration connects local validation, reusable checks, release artifacts and infrastructure review.
@@ -46,14 +76,6 @@ To check a received ZIP before extraction, use an independent digest from the re
 python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
 ~~~
 
-## Architecture
-
-The workspace validates configuration, executes local checks and creates the distribution ZIP. GitHub Actions runs reusable CI and security checks and coordinates future approval. In the buyer’s AWS account, a bootstrap stack owns S3 state and OIDC federation. A separate workload stack owns the optional registry, network, ECS service and logging resources.
-
-![High-level architecture across the local workspace, GitHub Actions, and the buyer’s AWS account](architecture/diagrams/high-level.png)
-
-Follow the [delivery pipeline](architecture/diagrams/devsecops-pipeline.svg), [identity and OIDC](architecture/diagrams/identity-oidc.svg), or [AWS infrastructure](architecture/diagrams/aws-infrastructure.svg) through the [architecture guide and editable sources](architecture/diagrams/README.md).
-
 ## Capabilities
 
 - **Developer workflow.** Windows and Linux launchers, a strict YAML schema, deterministic Terraform inputs and credential-isolated preflight and validation.
@@ -74,28 +96,6 @@ The core stack uses Python, Terraform, GitHub Actions and Docker. The [version i
 
 Choose standalone, existing repository, existing AWS infrastructure or optional [AWS Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) integration. Each profile starts in Development Mode with cloud resources disabled. [Configuration contract](docs/CONFIGURATION.md) · [Cost model](COST-ESTIMATION.md)
 
-## Quick start
-
-Use Python 3.10–3.14. From the extracted ZIP or repository root, choose the instructions for your environment.
-
-**Windows PowerShell**
-
-```powershell
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m devsecops configure --profile professional
-.\.venv\Scripts\python.exe -m devsecops validate
-```
-
-**Linux Bash**
-
-```bash
-bash scripts/install.sh
-.venv/bin/python -m devsecops configure --profile professional
-.venv/bin/python -m devsecops validate
-```
-
-To preview changes to an existing Python/Docker worktree, use `python -m devsecops install --into PATH --dry-run` with the virtual environment active. For tooling and checks see the [full quick start](QUICKSTART.md). Future AWS use follows the separate [authorized deployment guide](docs/DEPLOYMENT.md).
-
 ## Security and assurance
 
 **On every change:** GitHub Actions runs 12 Python tests, Terraform mock plans and policy checks on Linux and Windows, plus the security scanners. [See the results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
@@ -108,6 +108,9 @@ The Windows installer was exercised locally. The Linux installer, keyless signin
 
 ## Repository map
 
+<details>
+<summary><b>Show the folders</b></summary>
+
 | Location | Contents |
 | --- | --- |
 | [devsecops/](devsecops/) | CLI, configuration, installation, security and packaging |
@@ -117,9 +120,18 @@ The Windows installer was exercised locally. The Linux installer, keyless signin
 | [examples/](examples/) | Reference HTTP application and Dockerfile |
 | [docs/](docs/) | Configuration, deployment, operations and commercial guidance |
 
+</details>
+
 ## Delivery and commercial enquiries
 
 [Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+
+[Download the distribution candidate](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
+
+To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
+
+<details>
+<summary><b>What is included and what remains to be agreed</b></summary>
 
 The v1.0.0 distribution candidate provides a configurable starting point for delivery standardization and implementation engagements.
 
@@ -132,11 +144,9 @@ The v1.0.0 distribution candidate provides a configurable starting point for del
 
 **Evaluation path:** run local validation → preview onboarding with `--dry-run` → review the evidence and configuration → scope a controlled AWS integration.
 
-[Download the distribution candidate](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
-
 Release assets are versioned snapshots; the default branch may contain newer documentation. Commercial distribution rights require a separate owner-approved license.
 
-To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
+</details>
 
 ## Author and credentials
 
