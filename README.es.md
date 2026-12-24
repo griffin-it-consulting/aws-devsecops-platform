@@ -1,16 +1,22 @@
-![AWS DevSecOps Platform con el grifo dorado](assets/banner.es.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS DevSecOps Platform
 
 **Entrega cada versión con un paquete reproducible y evidencia para auditoría.**
 
-Candidato de ingeniería 1.0.0 · AWS Architecture Series 02/07 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
+
+Serie de arquitectura AWS 02/07 &nbsp;·&nbsp; Candidato de ingeniería 1.0.0 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#seguridad-y-validación) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+</div>
 
 Plataforma reutilizable para validar, empaquetar y preparar la entrega de aplicaciones en la cuenta AWS del comprador. Una configuración YAML conecta la CLI Python, GitHub Actions y Terraform. La evaluación local comienza sin credenciales AWS.
 
-**Estado de entrega:** implementación y distribución candidatas con validación local. Workflows alojados, firma y despliegue real requieren aceptación adicional. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md)
-
-[Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
+**Estado de entrega:** implementación y distribución candidatas con validación local. La firma sin claves y el despliegue real requieren aceptación adicional. [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md)
 
 ## Valor para el negocio
 
@@ -22,7 +28,7 @@ Para responsables de ingeniería, equipos de plataforma y consultores que buscan
 | Revisar evidencia de una versión | Reportes, checksums, SBOM y workflows basados en digest | Inspeccionar los artefactos asociados a una entrega. |
 | Controlar cambios de infraestructura | Roles OIDC separados y revisión del plan guardado | Definir quién revisa, publica y despliega. |
 
-El comprador opera el servicio de entrega. La ejecución alojada, la firma sin claves y el despliegue AWS deben integrarse y verificarse en su entorno.
+El comprador opera el servicio de entrega. La firma sin claves y el despliegue AWS deben integrarse y verificarse en su entorno.
 
 ### ¿Puede otro equipo reproducir la entrega?
 
@@ -92,11 +98,13 @@ Con el entorno virtual activo, `python -m devsecops install --into PATH --dry-ru
 
 ## Seguridad y validación
 
+**En cada cambio:** GitHub Actions ejecuta 12 pruebas Python, planes Terraform simulados y políticas en Linux y Windows, además de los analizadores de seguridad. [Ver los resultados](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
+
 Development Mode bloquea operaciones AWS. La validación Terraform usa backend desactivado y proveedores simulados. La ruta de entrega verifica cuenta, rol, imagen y plan guardado; las eliminaciones y sustituciones requieren un proceso de recuperación separado.
 
 El registro local incluye **26 controles aprobados**, con **11 pruebas Python** y **seis planes Terraform simulados** dentro de ese conjunto. Checkov registró **131 comprobaciones aprobadas, cero fallos y cero omisiones**. Trivy no encontró vulnerabilidades ni secretos altos o críticos en el archivo de imagen de referencia ensamblado localmente. Dos paquetes equivalentes produjeron el mismo SHA-256.
 
-El instalador Windows fue ejercitado. La instalación nativa Linux, la construcción y ejecución con Docker Engine, GitHub alojado, la firma y AWS siguen pendientes. El análisis del archivo de imagen no valida su ejecución como contenedor.
+El instalador Windows fue ejercitado. El instalador Linux, la firma sin claves, los workflows de entrega y el despliegue AWS siguen pendientes. El análisis del archivo de imagen no valida su ejecución como contenedor.
 
 [Evidencia y limitaciones](FINAL-ENGINEERING-REPORT.md) · [Modelo de amenazas](docs/THREAT-MODEL.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
 
@@ -133,9 +141,12 @@ Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedi
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona una insignia para verificar la credencial en Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [01 Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) →
+
+</div>

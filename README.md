@@ -1,16 +1,22 @@
-![AWS DevSecOps Platform with a gold griffin on a navy background.](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS DevSecOps Platform
 
 **Give every release a reproducible package and an audit trail.**
 
-Engineering candidate 1.0.0 · AWS Architecture Series 02/07 · [Español](README.es.md)
+[![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
+
+AWS Architecture Series 02/07 &nbsp;·&nbsp; Engineering candidate 1.0.0 &nbsp;·&nbsp; [Español](README.es.md)
+
+[Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Validation](#security-and-assurance) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+
+</div>
 
 A reusable DevSecOps platform for teams that need to validate, package and deliver applications into their own AWS accounts. One YAML configuration drives a Python CLI, reusable GitHub Actions and modular Terraform. Local validation starts without AWS credentials. Cloud delivery is a separate, reviewed operation.
 
-**Delivery status:** locally validated implementation and distribution candidate. Hosted workflows, signing and live AWS deployment await acceptance. [Engineering evidence](FINAL-ENGINEERING-REPORT.md)
-
-[Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
+**Delivery status:** locally validated implementation and distribution candidate. Keyless signing and live AWS deployment await acceptance. [Engineering evidence](FINAL-ENGINEERING-REPORT.md)
 
 ## Business value
 
@@ -22,7 +28,7 @@ For engineering leads, platform teams and consultants standardizing how software
 | Traceable release decisions | Security reports, checksums, SBOM and digest-based workflow definitions | Inspect the evidence associated with a proposed release. |
 | Controlled infrastructure changes | Separate OIDC roles and an approved saved-plan handoff | Define who reviews, publishes and deploys each change. |
 
-Local evaluation is available today. Hosted workflows, keyless signing and AWS delivery require customer integration and live acceptance. The repository supplies source and automation; the buyer operates the delivery service.
+Local evaluation is available today. Keyless signing and AWS delivery require customer integration and live acceptance. The repository supplies source and automation; the buyer operates the delivery service.
 
 ### Can another team reproduce the release?
 
@@ -92,11 +98,13 @@ To preview changes to an existing Python/Docker worktree, use `python -m devseco
 
 ## Security and assurance
 
+**On every change:** GitHub Actions runs 12 Python tests, Terraform mock plans and policy checks on Linux and Windows, plus the security scanners. [See the results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
+
 Development Mode blocks AWS operations. Terraform local validation initializes without a backend and uses mock providers in the test plans. The future cloud path checks the assumed role and account, restricts OIDC trust, protects state and encrypts the saved plan for the approved apply job. Plans with deletions or replacements require a separate, authorized recovery process.
 
 The local release passed **26 checks**, including **11 Python tests** and **six Terraform mock plans** inside those checks. Checkov recorded **131 passes, zero failures and zero skips**. Trivy found **zero high or critical vulnerabilities or secrets** in a locally assembled archive of the reference image. Two ZIP builds produced the same SHA-256, and the extracted CLI passed its smoke test.
 
-The Windows installer was exercised locally. Linux-native installation, Docker-engine build and startup, GitHub-hosted workflow execution, keyless signing and real AWS deployment remain pending. [Engineering report](FINAL-ENGINEERING-REPORT.md) · [Threat model](docs/THREAT-MODEL.md) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
+The Windows installer was exercised locally. The Linux installer, keyless signing, the release and delivery workflows and real AWS deployment remain pending. [Engineering report](FINAL-ENGINEERING-REPORT.md) · [Threat model](docs/THREAT-MODEL.md) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
 
 ## Repository map
 
@@ -132,9 +140,12 @@ To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/i
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Select a badge to verify the credential on Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification" title="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [01 Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) →
+
+</div>
