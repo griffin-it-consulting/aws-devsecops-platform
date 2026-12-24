@@ -66,7 +66,7 @@ The core stack uses Python, Terraform, GitHub Actions and Docker. The [version i
 | Professional | Starter plus HTML reporting, Terraform delivery, optional ECR/ECS and signed-image workflows | Standardize delivery into a buyer-operated AWS account. |
 | Enterprise | Professional plus required OPA checks, per-environment configuration and approval guidance | Apply repeatable policy and review controls across environments. |
 
-Choose standalone, existing repository, existing AWS infrastructure or optional [AWS Secure Cloud Foundation](https://github.com/emanuelgm1998-byte/aws-secure-cloud-foundation) integration. Each profile starts in Development Mode with cloud resources disabled. [Configuration contract](docs/CONFIGURATION.md) · [Cost model](COST-ESTIMATION.md)
+Choose standalone, existing repository, existing AWS infrastructure or optional [AWS Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) integration. Each profile starts in Development Mode with cloud resources disabled. [Configuration contract](docs/CONFIGURATION.md) · [Cost model](COST-ESTIMATION.md)
 
 ## Quick start
 
@@ -111,7 +111,7 @@ The Windows installer was exercised locally. Linux-native installation, Docker-e
 
 ## Delivery and commercial enquiries
 
-[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 The v1.0.0 distribution candidate provides a configurable starting point for delivery standardization and implementation engagements.
 
@@ -124,7 +124,7 @@ The v1.0.0 distribution candidate provides a configurable starting point for del
 
 **Evaluation path:** run local validation → preview onboarding with `--dry-run` → review the evidence and configuration → scope a controlled AWS integration.
 
-[Download the distribution candidate](https://github.com/emanuelgm1998-byte/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
+[Download the distribution candidate](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
 
 Release assets are versioned snapshots; the default branch may contain newer documentation. Commercial distribution rights require a separate owner-approved license.
 
@@ -132,7 +132,7 @@ To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/i
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Select a badge to verify the credential on Credly.
 
