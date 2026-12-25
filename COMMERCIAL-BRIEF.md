@@ -1,37 +1,46 @@
-# AWS DevSecOps Platform — commercial brief
+# AWS DevSecOps Platform — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## Business decision
+For teams that use GitHub and want every change to be checked the same way before release.
 
-**Establish one delivery contract across repositories, security checks and release evidence.**
+## What the pilot helps you decide
 
-Engineering leads onboarding Python/Docker repositories into a repeatable, buyer-operated delivery process.
+**What must be checked before a change is accepted, and who approves its release?**
 
-## Proposed pilot
+1. We choose one repository.
+2. We review its GitHub Actions workflows, permissions and secrets.
+3. We show which files would change, without modifying them.
+4. We test the changes in a branch and write down who approves each step.
 
-Select one repository and one target environment. Preview onboarding with `install --into PATH --dry-run`, run the local checks, then scope hosted CI and AWS delivery as explicit acceptance stages.
+## What you receive
 
-The buyer supplies the application stack, repository protections, artifact registry, release approvers and target environment. Agree scope and deliverables before changing the buyer's environment.
-
-| Pilot deliverable | Content to agree |
+| Deliverable | It is complete when |
 | --- | --- |
-| Repository onboarding | Reviewed configuration and a dry-run diff for one application repository |
-| Release evidence | Test/security reports, package hashes and dependency inventory tied to the reviewed source |
-| Delivery handover | Role ownership, protected environments, signing/deployment acceptance and recovery procedures |
+| Report of problems | Each problem has evidence, a severity and a proposal |
+| Proposed changes | They are in a branch and their checks ran on GitHub |
+| Approval rules | They state who reviews, who releases and how to roll back |
 
-## Available evidence and remaining acceptance
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-The local candidate includes a CLI, installers, reusable workflows and Terraform. Its recorded validation passed 26 checks, including 11 Python tests and six Terraform mock plans. Hosted workflow execution, keyless signing, Docker-engine startup and live AWS delivery remain pending. [Review the technical record](README.md#security-and-assurance).
+## What I need from you
 
-**Proposed criteria for the buyer's environment:** Onboarding changes are reviewed; local checks pass; source-to-artifact evidence can be reproduced; hosted identities and repository protections are tested; an authorized release demonstrates signing, deployment and rollback.
+- Read access to the repository, or a copy.
+- The language you use and where the application is released.
+- The person who approves changes.
 
-## Scope boundaries
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-The buyer operates the delivery service. Application compatibility, hosted execution and cloud identity must be validated for the selected repository; local checks do not demonstrate those paths.
+## What is tested and what is not
 
-The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
+In GitHub Actions, 12 Python tests on Linux and Windows, the Terraform mock tests and the security scans pass, and the sample container starts and answers. Release signing and delivery to AWS have not been run. [Validation record](docs/VALIDATION.md)
+
+## What is not included
+
+Developing your application, ongoing operation and release to your AWS account, which is agreed separately.
+
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
 
 ## Next step
 
-[Discuss the pilot](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Start by defining one scenario and the evidence needed to accept it.
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include which language you use, what fails or worries you today and where your application is released.

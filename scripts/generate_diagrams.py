@@ -36,7 +36,7 @@ def svg(title, groups, edges, *, light=False):
 <title id="title">{escape(title)}</title>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="{arrow}"/></marker></defs>
 <rect width="1120" height="520" rx="{radius}" fill="{background}"/>
-{header}<text x="38" y="46" fill="{kicker}" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM / 02/07</text>
+{header}<text x="38" y="46" fill="{kicker}" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM</text>
 <text x="37" y="92" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="34" font-weight="700">{escape(title)}</text>"""]
     for column, (label, _) in enumerate(groups):
         x = X[column] - 15

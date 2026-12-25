@@ -23,4 +23,4 @@ La aprobación debe corresponder al plan guardado que se va a aplicar. La CLI va
 
 ## Evidencia, costos y distribución
 
-El informe diferencia pruebas aprobadas, fallidas y omitidas. La disponibilidad de herramientas, las políticas de GitHub y las condiciones de la cuenta futura afectan la aceptación. [Informe de ingeniería](../FINAL-ENGINEERING-REPORT.md) · [Estimaciones](../COST-ESTIMATION.md)
+El informe diferencia pruebas aprobadas, fallidas y omitidas. La disponibilidad de herramientas, las políticas de GitHub y las condiciones de la cuenta futura afectan la aceptación. [Registro de validación](VALIDATION.md) · [Estimaciones](../COST-ESTIMATION.md)

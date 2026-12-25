@@ -1,37 +1,46 @@
-# AWS DevSecOps Platform — ficha comercial
+# AWS DevSecOps Platform — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## Decisión de negocio
+Para equipos que usan GitHub y quieren que cada cambio se compruebe igual antes de publicarse.
 
-**Establecer un contrato común entre repositorios, controles de seguridad y evidencia de entrega.**
+## Qué decides con el piloto
 
-Responsables de ingeniería que incorporan repositorios Python/Docker a una entrega repetible operada por su equipo.
+**¿Qué debe comprobarse antes de aceptar un cambio, y quién aprueba su publicación?**
 
-## Piloto propuesto
+1. Elegimos un repositorio.
+2. Revisamos sus flujos de GitHub Actions, permisos y secretos.
+3. Mostramos qué archivos cambiarían, sin modificarlos.
+4. Probamos los cambios en una rama y dejamos escrito quién aprueba cada paso.
 
-Seleccionar un repositorio y un entorno destino. Revisar la incorporación con `install --into PATH --dry-run`, ejecutar controles locales y definir CI alojada y entrega AWS como etapas explícitas de aceptación.
+## Qué recibes
 
-El comprador aporta el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. El alcance y los entregables se acuerdan antes de intervenir su entorno.
-
-| Entregable del piloto | Contenido que debe acordarse |
+| Entregable | Está completo cuando |
 | --- | --- |
-| Incorporación de repositorio | Configuración revisada y diff de vista previa para un repositorio de aplicación |
-| Evidencia de entrega | Reportes de pruebas y seguridad, hashes e inventario de dependencias vinculados al código revisado |
-| Transferencia de entrega | Propiedad de roles, entornos protegidos, aceptación de firma/despliegue y procedimientos de recuperación |
+| Informe de problemas | Cada problema tiene evidencia, gravedad y una propuesta |
+| Cambios propuestos | Están en una rama y sus comprobaciones se ejecutaron en GitHub |
+| Reglas de aprobación | Indican quién revisa, quién publica y cómo se vuelve atrás |
 
-## Evidencia disponible y aceptación pendiente
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-El candidato local incluye CLI, instaladores, workflows reutilizables y Terraform. El registro aprobó 26 controles, que incluyen 11 pruebas Python y seis planes Terraform simulados. Siguen pendientes la ejecución alojada, la firma sin claves, el arranque con Docker Engine y la entrega AWS real. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
+## Qué necesito de ti
 
-**Criterios propuestos para el entorno del comprador:** Los cambios de incorporación se revisan; los controles locales pasan; la evidencia entre código y artefacto es reproducible; se prueban identidades y protecciones alojadas; una entrega autorizada demuestra firma, despliegue y rollback.
+- Acceso de lectura al repositorio, o una copia.
+- El lenguaje que usas y dónde se publica la aplicación.
+- La persona que aprueba los cambios.
 
-## Límites del alcance
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-El comprador opera el servicio de entrega. Compatibilidad, ejecución alojada e identidad cloud se validan para el repositorio seleccionado; los controles locales no demuestran esas rutas.
+## Qué está probado y qué no
 
-El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
+En GitHub Actions pasan 12 pruebas de Python en Linux y Windows, las pruebas de Terraform simuladas y los análisis de seguridad, y el contenedor de muestra arranca y responde. La firma de versiones y la entrega en AWS no se han ejecutado. [Registro de validación](docs/VALIDATION.md)
+
+## Qué queda fuera
+
+El desarrollo de tu aplicación, el servicio continuo y la publicación en tu cuenta de AWS, que se acuerda aparte.
+
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
 
 ## Siguiente paso
 
-[Conversar sobre el piloto](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el stack de aplicación, las protecciones del repositorio, el registro de artefactos, los revisores de entregas y el entorno destino. La primera decisión es concretar un escenario y su evidencia de aceptación.
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.

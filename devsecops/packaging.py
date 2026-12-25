@@ -17,8 +17,7 @@ SUFFIXES = {".css", ".hcl", ".html", ".json", ".lock", ".md", ".mmd", ".ps1", ".
             ".sh", ".svg", ".tf", ".toml", ".txt", ".yaml", ".yml"}
 ROOT_FILES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE", "Makefile", "manifest.json",
               "versions.lock", "requirements.txt", "pyproject.toml"}
-DOCS = {"COMMERCIAL-BRIEF.md", "COMMERCIAL-BRIEF.es.md", "CHANGELOG.md", "CONTRIBUTING.md", "COST-ESTIMATION.md", "FINAL-ENGINEERING-REPORT.md",
-        "IMPLEMENTATION-STATUS.md", "PRODUCT.md", "QUICKSTART.md", "README.es.md", "README.md",
+DOCS = {"COMMERCIAL-BRIEF.md", "COMMERCIAL-BRIEF.es.md", "CHANGELOG.md", "CONTRIBUTING.md", "COST-ESTIMATION.md", "PRODUCT.md", "QUICKSTART.md", "README.es.md", "README.md",
         "RELEASE-NOTES.md", "SECURITY.md"}
 
 

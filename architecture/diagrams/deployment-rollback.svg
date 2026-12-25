@@ -2,7 +2,7 @@
 <title id="title">Deployment and recovery</title>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#faad58"/></marker></defs>
 <rect width="1120" height="520" rx="16" fill="#0c1729"/>
-<text x="38" y="46" fill="#ffad58" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM / 02/07</text>
+<text x="38" y="46" fill="#ffad58" letter-spacing="2" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AWS DEVSECOPS PLATFORM</text>
 <text x="37" y="92" fill="#edf5ff" font-family="system-ui,sans-serif" font-size="34" font-weight="700">Deployment and recovery</text>
 <rect x="34" y="118" width="324" height="360" rx="12" fill="#101f32" stroke="#4b647f" stroke-dasharray="5 5"/>
 <text x="49" y="149" fill="#ffad58" font-family="system-ui,sans-serif" font-size="13" letter-spacing="1.2" font-weight="700">PLAN AND APPROVAL</text>

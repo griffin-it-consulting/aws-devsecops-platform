@@ -8,4 +8,4 @@
 
 The package includes code, Terraform, references, workflows, tests and integrity artifacts. The product requires no infrastructure operated by the developer. A buyer that opts into AWS operates its own cloud resources. Usage charges from AWS, GitHub or external providers are separate. [Cost estimates](../COST-ESTIMATION.md)
 
-Licensing and support are commercial decisions of the owner. The code is inspectable in the delivery. Publication rights, redistribution terms, service-level agreements and support contacts require owner approval.
+The public code is under an [evaluation license](../LICENSE). Commercial use, redistribution, service levels and support are agreed in writing with the author.

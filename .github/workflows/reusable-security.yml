@@ -19,6 +19,12 @@ jobs:
       - run: python scripts/install_scanners.py semgrep checkov pip-audit
       - run: docker build --platform linux/amd64 -t platform-reference:test examples/sample-api
       - run: python -m devsecops scan --config profiles/enterprise.yaml --image platform-reference:test --strict
+      - name: Start the reference container, check its health and stop it
+        run: |
+          container=$(docker run -d --read-only --cap-drop ALL -p 127.0.0.1:8080:8080 platform-reference:test)
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8080/health
+          docker stop --time 15 "$container"
       - name: Create scan report
         if: always()
         run: python -m devsecops report --config profiles/enterprise.yaml
