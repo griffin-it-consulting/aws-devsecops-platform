@@ -8,14 +8,14 @@ Run `python -m devsecops scan --config profiles/enterprise.yaml --image platform
 
 | Date | Where | Result |
 |---|---|---|
+| 25 December 2026 | GitHub Actions, Linux and Windows | [Checks](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388035) passed: the same as on 24 December. `scripts/install.sh` also completed on a clean Ubuntu runner |
+| 25 December 2026 | GitHub Actions, Linux | [Security gates](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388033) passed: the same as on 24 December. The sample container also started with a read-only filesystem, answered `/health` and stopped |
 | 24 December 2026 | GitHub Actions, Linux and Windows | [Checks](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916069) passed: 12 Python tests, configuration, linting, Terraform mock tests and policy tests |
 | 24 December 2026 | GitHub Actions, Linux | [Security gates](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916010) passed: the sample image was built and scanned, along with code, dependencies, secrets, Terraform and policies |
 | 4 December 2026 | Windows, local | 26 checks passed, including 11 Python tests and six Terraform mock plans. Checkov recorded 131 passes, no failures and no skips |
 
 ## Not verified
 
-- The sample container is built and scanned but not started.
-- `scripts/install.sh` has not been run on Linux.
 - The plan, deployment, supply-chain, rollback, release and Scorecard workflows have no recorded runs. Keyless signing, provenance and ECR publication are therefore untested.
 - Nothing has been deployed to AWS. Account permissions, ECS behavior and rollback need authorized acceptance.
 - Scanner versions are pinned, but not their transitive Python dependencies. Vulnerability databases change, so results can vary over time.

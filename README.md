@@ -110,10 +110,11 @@ The hash checks that the file did not change. It does not check who created it.
 
 **This is a demonstration with fictitious data.** The application and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-**What was checked.** On 24 December 2026, GitHub Actions passed:
+**What was checked.** On 25 December 2026, GitHub Actions passed:
 
-- [12 Python tests, the Terraform tests with a simulated AWS provider and the policies](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916069), on Linux and Windows.
-- [The security scans](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916010) of the code, dependencies, secrets, infrastructure and sample image.
+- [12 Python tests, the Terraform tests with a simulated AWS provider and the policies](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388035), on Linux and Windows.
+- [The security scans](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388033) of the code, dependencies, secrets, infrastructure and sample image.
+- Installation on Linux with `install.sh`, and the start and stop of the sample container.
 
 The same checks run on every change.
 
@@ -125,8 +126,6 @@ The same checks run on every change.
 
 **Other limits**
 
-- The sample container is built and scanned, but the tests do not start it.
-- The `install.sh` script has not been tested on Linux.
 - Scanner versions are pinned, but not all of their dependencies. Results can change over time.
 - A scan with no findings does not guarantee that there are no vulnerabilities.
 

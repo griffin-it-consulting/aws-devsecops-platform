@@ -110,10 +110,11 @@ El hash comprueba que el archivo no cambió. No comprueba quién lo creó.
 
 **Esto es una demostración con datos ficticios.** La aplicación y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-**Qué se validó.** El 24 de diciembre de 2026, GitHub Actions aprobó:
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó:
 
-- [12 pruebas de Python, las pruebas de Terraform con un proveedor AWS simulado y las políticas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916069), en Linux y Windows.
-- [Los análisis de seguridad](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916010) del código, las dependencias, los secretos, la infraestructura y la imagen de muestra.
+- [12 pruebas de Python, las pruebas de Terraform con un proveedor AWS simulado y las políticas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388035), en Linux y Windows.
+- [Los análisis de seguridad](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388033) del código, las dependencias, los secretos, la infraestructura y la imagen de muestra.
+- La instalación en Linux con `install.sh`, y el arranque y la parada del contenedor de muestra.
 
 Las mismas comprobaciones se ejecutan en cada cambio.
 
@@ -125,8 +126,6 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Otros límites**
 
-- El contenedor de muestra se construye y se analiza, pero no se arranca en las pruebas.
-- El script `install.sh` no se ha probado en Linux.
 - Las versiones de los analizadores están fijadas, pero no las de todas sus dependencias. Los resultados pueden variar con el tiempo.
 - Un análisis sin hallazgos no garantiza que no existan vulnerabilidades.
 
