@@ -141,7 +141,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 [Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
 
-**License.** All rights reserved. Commercial use and redistribution require an agreement with the owner. [License status](LICENSE)
+**License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
 ## Author
 

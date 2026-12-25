@@ -7,5 +7,5 @@
   "integration_modes": ["standalone", "existing-repository", "existing-aws", "foundation"],
   "dependencies": ["requirements.txt", "versions.lock", "terraform/bootstrap/.terraform.lock.hcl", "terraform/workload/.terraform.lock.hcl"],
   "distribution": {"archive": "aws-devsecops-platform-v1.0.0.zip", "internal_checksums": "CONTENTS.sha256", "external_checksums": "checksums.sha256"},
-  "license_status": "owner-approval-pending"
+  "license": "Evaluation only, see LICENSE"
 }
