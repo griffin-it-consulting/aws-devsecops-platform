@@ -4,151 +4,147 @@
 
 # AWS DevSecOps Platform
 
-**Give every release a reproducible package and an audit trail.**
+**Check every change to your software in GitHub, and define who approves its delivery, before it reaches production.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-AWS Architecture Series 02/07 &nbsp;·&nbsp; Engineering candidate 1.0.0 &nbsp;·&nbsp; [Español](README.es.md)
-
-[Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Validation](#security-and-assurance) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
-A reusable DevSecOps platform for teams that need to validate, package and deliver applications into their own AWS accounts. One YAML configuration drives a Python CLI, reusable GitHub Actions and modular Terraform. Local validation starts without AWS credentials. Cloud delivery is a separate, reviewed operation.
+## The problem
 
-**Delivery status:** locally validated implementation and distribution candidate. Keyless signing and live AWS deployment await acceptance. [Engineering evidence](FINAL-ENGINEERING-REPORT.md)
+Your team already uses GitHub and wants to release changes more often. Before automating that, someone has to answer:
 
-## Architecture
+- What is checked automatically before a change is accepted?
+- How do you catch a password or a vulnerable dependency in time?
+- Who approves what reaches production?
+- How do you show that what was released is what was reviewed?
 
-The workspace validates configuration, executes local checks and creates the distribution ZIP. GitHub Actions runs reusable CI and security checks and coordinates future approval. In the buyer’s AWS account, a bootstrap stack owns S3 state and OIDC federation. A separate workload stack owns the optional registry, network, ECS service and logging resources.
+When every repository solves this its own way, checks get skipped or nobody maintains them.
 
-![High-level architecture across the local workspace, GitHub Actions, and the buyer’s AWS account](architecture/diagrams/high-level.png)
+## What this demonstration delivers
 
-Follow the [delivery pipeline](architecture/diagrams/devsecops-pipeline.svg), [identity and OIDC](architecture/diagrams/identity-oidc.svg), or [AWS infrastructure](architecture/diagrams/aws-infrastructure.svg) through the [architecture guide and editable sources](architecture/diagrams/README.md).
+It is a worked example, using a sample application, of how to review and deliver changes with GitHub Actions under the same rules in every repository.
 
-## Quick start
+| Question | What you can look at |
+| --- | --- |
+| What is checked? | [Public results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions) of tests and security scans on every change |
+| How is a repository added? | A preview of which files would change, without modifying them |
+| Who approves? | Separate permissions to plan, deploy and publish, with approval of one specific plan |
+| Can the delivery be checked? | A reproducible package, with a hash for each file and a component list |
+| What will it cost in AWS? | An [estimate](COST-ESTIMATION.md) with its assumptions. Resources are off by default |
 
-Use Python 3.10–3.14. From the extracted ZIP or repository root, choose the instructions for your environment.
+## Try it
 
-**Windows PowerShell**
+Everything here runs on your computer. You need Git and Python 3.10–3.14. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
 
 ```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
 .\scripts\install.ps1
 .\.venv\Scripts\python.exe -m devsecops configure --profile professional
 .\.venv\Scripts\python.exe -m devsecops validate
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_platform.py -k distribution -v
 ```
 
-**Linux Bash**
+If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
+
+**Linux (Bash)**
 
 ```bash
+git clone https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
 bash scripts/install.sh
 .venv/bin/python -m devsecops configure --profile professional
 .venv/bin/python -m devsecops validate
+.venv/bin/python -m unittest discover -s tests -p test_platform.py -k distribution -v
 ```
 
-To preview changes to an existing Python/Docker worktree, use `python -m devsecops install --into PATH --dry-run` with the virtual environment active. For tooling and checks see the [full quick start](QUICKSTART.md). Future AWS use follows the separate [authorized deployment guide](docs/DEPLOYMENT.md).
+`validate` checks the configuration and runs the Python tests. The last command builds the package twice and confirms that both copies are identical.
 
-## Business value
+To see what would change in one of your repositories, without modifying it, run `python -m devsecops install --into PATH --dry-run` with the same virtual environment's Python.
 
-For engineering leads, platform teams and consultants standardizing how software moves from a repository to a buyer-operated AWS account. One configuration connects local validation, reusable checks, release artifacts and infrastructure review.
+[Full quick start](QUICKSTART.md) · [Configuration](docs/CONFIGURATION.md)
 
-| Team need | Delivered mechanism | Practical value |
-| --- | --- | --- |
-| Consistent repository onboarding | Schema-driven CLI, installers and reusable workflow templates | Apply a repeatable delivery contract to new and existing repositories. |
-| Traceable release decisions | Security reports, checksums, SBOM and digest-based workflow definitions | Inspect the evidence associated with a proposed release. |
-| Controlled infrastructure changes | Separate OIDC roles and an approved saved-plan handoff | Define who reviews, publishes and deploys each change. |
+## Architecture
 
-Local evaluation is available today. Keyless signing and AWS delivery require customer integration and live acceptance. The repository supplies source and automation; the buyer operates the delivery service.
+![Local computer, GitHub Actions and the client's AWS account](architecture/diagrams/high-level.png)
 
-### Can another team reproduce the release?
+Configuration is reviewed on your computer. GitHub Actions runs the tests, scans and approvals. The AWS part is optional: it holds Terraform's state, the permissions and, if enabled, the images and containers.
 
-The distribution test builds two ZIP files, compares their SHA-256 hashes and verifies the extracted CLI. It checks that both commercial briefs and the dependency files referenced by the workflows ship with the code. Signing remains a separate acceptance step.
+[Eight diagrams](architecture/diagrams/README.md) · [Threat model](docs/THREAT-MODEL.md)
 
-**Run locally** · Python 3.10–3.14 with [requirements.txt](requirements.txt) · [Implementation](devsecops/packaging.py) · [Tests](tests/test_platform.py)
+<details>
+<summary><b>Technical details</b></summary>
+
+- **Tests and scans.** Reusable workflows for code, dependencies, secrets, infrastructure and containers.
+- **Integrity.** Tools pinned by version and hash, an SPDX inventory and a package with SHA-256.
+- **AWS delivery.** Separate OIDC roles, a saved plan, and workflows for signing, publishing and rollback. They have not been run: see [Scope](#scope).
+- **Profiles.** `starter` sets a repository baseline without AWS. `professional` adds an HTML report, Terraform and optional ECR or ECS. `enterprise` requires OPA policies and per-environment configuration.
+- **Integration.** Can use the outputs of [AWS Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation).
+
+To check a package, ask for its hash through an independent channel:
 
 ```sh
-python -m unittest discover -s tests -p test_platform.py -k distribution -v
+python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
 ```
 
-To check a received ZIP before extraction, use an independent digest from the release owner. Replace both placeholders. The digest checks file integrity. Publisher authentication still requires a trusted source.
+The hash checks that the file did not change. It does not check who created it.
 
-~~~sh
-python -m devsecops package --verify RELEASE.zip --expected-sha256 SHA256_HEX
-~~~
+[Versions and hashes](versions.lock) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
 
-## Capabilities
-
-- **Developer workflow.** Windows and Linux launchers, a strict YAML schema, deterministic Terraform inputs and credential-isolated preflight and validation.
-- **Security gates.** Reusable GitHub Actions for tests and source, dependency, secret, infrastructure and container checks. Enterprise adds OPA policy validation.
-- **Supply chain.** SHA-256 package integrity, Syft SPDX inventory and a future workflow for Cosign signatures, SBOM and provenance attestations on immutable ECR image digests.
-- **Controlled AWS delivery.** Separate OIDC roles for planning, deployment and publication. An approved saved-plan digest gates apply. Optional private ECS Fargate uses an image digest, CloudWatch logging and the deployment circuit breaker.
-- **Operational evidence.** JSON and HTML check reports, an exception register and documented application rollback and infrastructure recovery.
-
-The core stack uses Python, Terraform, GitHub Actions and Docker. The [version inventory](versions.lock) records the tool versions, action commit SHAs and container base digest.
-
-## Profiles
-
-| Profile | Included | Intended use |
-| --- | --- | --- |
-| Starter | Local installer, reusable CI, security checks and JSON reporting | Establish a repository baseline without AWS. |
-| Professional | Starter plus HTML reporting, Terraform delivery, optional ECR/ECS and signed-image workflows | Standardize delivery into a buyer-operated AWS account. |
-| Enterprise | Professional plus required OPA checks, per-environment configuration and approval guidance | Apply repeatable policy and review controls across environments. |
-
-Choose standalone, existing repository, existing AWS infrastructure or optional [AWS Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) integration. Each profile starts in Development Mode with cloud resources disabled. [Configuration contract](docs/CONFIGURATION.md) · [Cost model](COST-ESTIMATION.md)
-
-## Security and assurance
-
-**On every change:** GitHub Actions runs 12 Python tests, Terraform mock plans and policy checks on Linux and Windows, plus the security scanners. [See the results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
-
-Development Mode blocks AWS operations. Terraform local validation initializes without a backend and uses mock providers in the test plans. The future cloud path checks the assumed role and account, restricts OIDC trust, protects state and encrypts the saved plan for the approved apply job. Plans with deletions or replacements require a separate, authorized recovery process.
-
-The local release passed **26 checks**, including **11 Python tests** and **six Terraform mock plans** inside those checks. Checkov recorded **131 passes, zero failures and zero skips**. Trivy found **zero high or critical vulnerabilities or secrets** in a locally assembled archive of the reference image. Two ZIP builds produced the same SHA-256, and the extracted CLI passed its smoke test.
-
-The Windows installer was exercised locally. The Linux installer, keyless signing, the release and delivery workflows and real AWS deployment remain pending. [Engineering report](FINAL-ENGINEERING-REPORT.md) · [Threat model](docs/THREAT-MODEL.md) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
-
-## Repository map
-
-<details>
-<summary><b>Show the folders</b></summary>
-
-| Location | Contents |
+| Folder | Contents |
 | --- | --- |
-| [devsecops/](devsecops/) | CLI, configuration, installation, security and packaging |
-| [terraform/](terraform/) | Bootstrap, workload and reusable AWS modules |
-| [.github/workflows/](.github/workflows/) | Reusable CI, security and controlled release and delivery workflows |
-| [architecture/](architecture/) | Architecture decisions, SVGs and editable diagrams |
-| [examples/](examples/) | Reference HTTP application and Dockerfile |
-| [docs/](docs/) | Configuration, deployment, operations and commercial guidance |
+| [devsecops](devsecops/) | Command-line tool: configuration, installation and packaging |
+| [workflows](.github/workflows/) | Tests, security and delivery |
+| [terraform](terraform/) | Permissions, state and optional AWS resources |
+| [examples](examples/) | Sample application and its container |
+| [docs](docs/) | Configuration, operations and limits |
 
 </details>
 
-## Delivery and commercial enquiries
+## Scope
 
-[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+**This is a demonstration with fictitious data.** The application and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-[Download the distribution candidate](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0) · [Commercial scope](docs/COMMERCIAL.md) · [License status](LICENSE)
+**What was checked.** On 24 December 2026, GitHub Actions passed:
 
-To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the application stack, repository protections, artifact registry, release approvers and target environment. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
+- [12 Python tests, the Terraform tests with a simulated AWS provider and the policies](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916069), on Linux and Windows.
+- [The security scans](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916010) of the code, dependencies, secrets, infrastructure and sample image.
 
-<details>
-<summary><b>What is included and what remains to be agreed</b></summary>
+The same checks run on every change.
 
-The v1.0.0 distribution candidate provides a configurable starting point for delivery standardization and implementation engagements.
+**What has not been deployed or tested in AWS.** This code has never been applied to an AWS account. The plan, deployment, publishing, rollback and release packaging workflows have no recorded runs. The following are therefore also untested:
 
-| Included in this edition | To agree and validate for production |
-| --- | --- |
-| Python CLI, installers, configuration and repository onboarding | Supported application stacks and team onboarding scope |
-| Reusable CI/security, policy and supply-chain workflow definitions | Hosted execution, signing identity and repository protections |
-| Bootstrap/workload Terraform and reviewed delivery path | Customer IAM, account integration and real deployment/rollback |
-| Source archive, SPDX inventory, per-file checksums and runbooks | License, acceptance criteria and support responsibilities |
+- GitHub access to AWS (OIDC).
+- Image signing and provenance.
+- Container deployment and returning to a previous version.
 
-**Evaluation path:** run local validation → preview onboarding with `--dry-run` → review the evidence and configuration → scope a controlled AWS integration.
+**Other limits**
 
-Release assets are versioned snapshots; the default branch may contain newer documentation. Commercial distribution rights require a separate owner-approved license.
+- The sample container is built and scanned, but the tests do not start it.
+- The `install.sh` script has not been tested on Linux.
+- Scanner versions are pinned, but not all of their dependencies. Results can change over time.
+- A scan with no findings does not guarantee that there are no vulnerabilities.
 
-</details>
+**Costs and safety.** Running it on your computer creates no AWS charges. The tool starts in Development Mode, which blocks AWS operations. Enabling the AWS part would create charges, and GitHub Actions may charge for minutes depending on your plan. Read the [deployment guide](docs/DEPLOYMENT.md) and the [security notes](SECURITY.md) first. Plans that delete or replace resources are rejected and need a separate procedure.
 
-## Author and credentials
+[Full validation record](docs/VALIDATION.md)
+
+## Contact
+
+**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which language you use, what fails or worries you today and where your application is published.
+
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
+
+**License.** All rights reserved. Commercial use and redistribution require an agreement with the owner. [License status](LICENSE)
+
+## Author
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -156,6 +152,6 @@ Release assets are versioned snapshots; the default branch may contain newer doc
 
 <div align="center">
 
-← [01 Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series) &nbsp;·&nbsp; [03 Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) →
+More demonstrations: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
 
 </div>

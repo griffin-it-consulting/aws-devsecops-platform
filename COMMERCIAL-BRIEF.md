@@ -22,7 +22,7 @@ The buyer supplies the application stack, repository protections, artifact regis
 
 ## Available evidence and remaining acceptance
 
-The local candidate includes a CLI, installers, reusable workflows and Terraform. Its recorded validation passed 26 checks, including 11 Python tests and six Terraform mock plans. Hosted workflow execution, keyless signing, Docker-engine startup and live AWS delivery remain pending. [Review the technical record](README.md#security-and-assurance).
+The demonstration includes a CLI, installers, reusable workflows and Terraform. In GitHub Actions, 12 Python tests, the Terraform mock tests and the security scans pass, and the sample image is built. Container startup, keyless signing and live AWS delivery remain pending. [Review the validation record](docs/VALIDATION.md).
 
 **Proposed criteria for the buyer's environment:** Onboarding changes are reviewed; local checks pass; source-to-artifact evidence can be reproduced; hosted identities and repository protections are tested; an authorized release demonstrates signing, deployment and rollback.
 

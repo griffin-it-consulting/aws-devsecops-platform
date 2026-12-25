@@ -22,7 +22,7 @@ El comprador aporta el stack de aplicación, las protecciones del repositorio, e
 
 ## Evidencia disponible y aceptación pendiente
 
-El candidato local incluye CLI, instaladores, workflows reutilizables y Terraform. El registro aprobó 26 controles, que incluyen 11 pruebas Python y seis planes Terraform simulados. Siguen pendientes la ejecución alojada, la firma sin claves, el arranque con Docker Engine y la entrega AWS real. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
+La demostración incluye CLI, instaladores, workflows reutilizables y Terraform. En GitHub Actions pasan 12 pruebas Python, las pruebas Terraform simuladas y los análisis de seguridad, y se construye la imagen de muestra. Siguen pendientes el arranque del contenedor, la firma sin claves y la entrega AWS real. [Consultar el registro de validación](docs/VALIDATION.md).
 
 **Criterios propuestos para el entorno del comprador:** Los cambios de incorporación se revisan; los controles locales pasan; la evidencia entre código y artefacto es reproducible; se prueban identidades y protecciones alojadas; una entrega autorizada demuestra firma, despliegue y rollback.
 
