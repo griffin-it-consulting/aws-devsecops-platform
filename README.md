@@ -136,7 +136,7 @@ The same checks run on every change.
 
 ## Contact
 
-**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which language you use, what fails or worries you today and where your application is published.
+**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which language you use, what fails or worries you today and where your application is published.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

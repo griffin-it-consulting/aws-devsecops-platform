@@ -136,7 +136,7 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
+**Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
