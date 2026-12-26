@@ -106,6 +106,55 @@ El hash comprueba que el archivo no cambió. No comprueba quién lo creó.
 
 </details>
 
+## Probada en AWS
+
+El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió el componente de la aplicación con el contenedor de muestra y un certificado temporal autofirmado. Usó datos ficticios y no es un proyecto de un cliente.
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Un contenedor Fargate en ejecución y sano detrás del balanceador |
+| Cifrado | HTTPS con TLS 1.3. El puerto 80 estaba cerrado |
+| Firewall web | WAF bloqueó una petición maliciosa simulada (403) y dejó pasar la normal (200) |
+| Imagen | El análisis de ECR terminó sin hallazgos |
+| Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
+
+![El firewall web bloquea la petición simulada](assets/aws-test/02-cortafuegos-bloquea.png)
+
+<div align="center"><sub>El firewall web bloquea la petición simulada</sub></div>
+
+<details>
+<summary><b>Todos los pantallazos de la consola (7)</b></summary>
+
+Los recuadros grises ocultan el número de cuenta y el usuario.
+
+![Despliegue y comprobaciones](assets/aws-test/01-despliegue.png)
+
+<div align="center"><sub>Despliegue y comprobaciones</sub></div>
+
+![Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
+
+<div align="center"><sub>Servicio de ECS</sub></div>
+
+![Firewall web WAF](assets/aws-test/04-cortafuegos-waf.png)
+
+<div align="center"><sub>Firewall web WAF</sub></div>
+
+![Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
+
+<div align="center"><sub>Balanceadores. También aparece la demostración Container</sub></div>
+
+![Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
+
+<div align="center"><sub>Imagen en ECR</sub></div>
+
+![Todo eliminado](assets/aws-test/07-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Todo eliminado</sub></div>
+
+</details>
+
+Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](docs/VALIDATION.md#aws-test--2026-12-26)
+
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** La aplicación y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -118,11 +167,13 @@ El hash comprueba que el archivo no cambió. No comprueba quién lo creó.
 
 Las mismas comprobaciones se ejecutan en cada cambio.
 
-**Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha aplicado en una cuenta de AWS. Los workflows de plan, despliegue, publicación, vuelta atrás y empaquetado de versiones no tienen ejecuciones registradas. Por eso tampoco se ha probado:
+**Qué no se ha probado en AWS**
 
-- El acceso de GitHub a AWS (OIDC).
+- El acceso de GitHub a AWS (OIDC) ni el bootstrap.
+- Los workflows de plan, despliegue, publicación, vuelta atrás y empaquetado de versiones, que no tienen ejecuciones registradas. La prueba se lanzó a mano.
 - La firma de imágenes ni su procedencia.
-- El despliegue de contenedores ni la vuelta a una versión anterior.
+- La vuelta a una versión anterior.
+- Un certificado público con dominio propio.
 
 **Otros límites**
 

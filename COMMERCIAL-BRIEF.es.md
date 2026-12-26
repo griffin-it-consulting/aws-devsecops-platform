@@ -33,7 +33,7 @@ No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el
 
 ## Qué está probado y qué no
 
-En GitHub Actions pasan 12 pruebas de Python en Linux y Windows, las pruebas de Terraform simuladas y los análisis de seguridad, y el contenedor de muestra arranca y responde. La firma de versiones y la entrega en AWS no se han ejecutado. [Registro de validación](docs/VALIDATION.md)
+En GitHub Actions pasan 12 pruebas de Python en Linux y Windows, las pruebas de Terraform simuladas y los análisis de seguridad, y el contenedor de muestra arranca y responde. La aplicación de muestra también se desplegó una vez a mano en una cuenta de AWS del autor, se probó y se eliminó. La firma de versiones y la entrega en AWS desde GitHub no se han ejecutado. [Registro de validación](docs/VALIDATION.md)
 
 ## Qué queda fuera
 

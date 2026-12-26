@@ -106,6 +106,55 @@ The hash checks that the file did not change. It does not check who created it.
 
 </details>
 
+## Tested in AWS
+
+On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the workload component with the sample application and a temporary self-signed certificate. It used fictitious data and is not a client project.
+
+| What was tested | Result |
+| --- | --- |
+| Service | One Fargate container running and healthy behind the load balancer |
+| Encryption | HTTPS with TLS 1.3. Port 80 was closed |
+| Web firewall | WAF blocked a simulated malicious request (403) and let the normal one through (200) |
+| Image | The ECR scan finished with no findings |
+| Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
+
+![The web firewall blocks the simulated request](assets/aws-test/02-cortafuegos-bloquea.png)
+
+<div align="center"><sub>The web firewall blocks the simulated request</sub></div>
+
+<details>
+<summary><b>All the console screenshots (7)</b></summary>
+
+The console is in Spanish. Grey boxes hide the account number and user.
+
+![Deployment and checks](assets/aws-test/01-despliegue.png)
+
+<div align="center"><sub>Deployment and checks</sub></div>
+
+![ECS service](assets/aws-test/03-servicio-ecs.png)
+
+<div align="center"><sub>ECS service</sub></div>
+
+![WAF web firewall](assets/aws-test/04-cortafuegos-waf.png)
+
+<div align="center"><sub>WAF web firewall</sub></div>
+
+![Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
+
+<div align="center"><sub>Load balancers. It also shows the Container demonstration</sub></div>
+
+![Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
+
+<div align="center"><sub>Image in ECR</sub></div>
+
+![Everything deleted](assets/aws-test/07-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Everything deleted</sub></div>
+
+</details>
+
+It worked during a short test. That does not make it ready for production. [Conditions and full record](docs/VALIDATION.md#aws-test--2026-12-26)
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The application and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -118,11 +167,13 @@ The hash checks that the file did not change. It does not check who created it.
 
 The same checks run on every change.
 
-**What has not been deployed or tested in AWS.** This code has never been applied to an AWS account. The plan, deployment, publishing, rollback and release packaging workflows have no recorded runs. The following are therefore also untested:
+**What has not been tested in AWS**
 
-- GitHub access to AWS (OIDC).
+- GitHub access to AWS (OIDC) and the bootstrap.
+- The plan, deployment, publishing, rollback and release packaging workflows, which have no recorded runs. The test was launched by hand.
 - Image signing and provenance.
-- Container deployment and returning to a previous version.
+- Returning to a previous version.
+- A public certificate with its own domain.
 
 **Other limits**
 
