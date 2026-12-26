@@ -33,7 +33,7 @@ Do not send passwords, access keys or customer data. You keep control of your ac
 
 ## What is tested and what is not
 
-In GitHub Actions, 12 Python tests on Linux and Windows, the Terraform mock tests and the security scans pass, and the sample container starts and answers. Release signing and delivery to AWS have not been run. [Validation record](docs/VALIDATION.md)
+In GitHub Actions, 12 Python tests on Linux and Windows, the Terraform mock tests and the security scans pass, and the sample container starts and answers. The sample application was also deployed once by hand in the author's AWS account, tested and deleted. Release signing and delivery to AWS from GitHub have not been run. [Validation record](docs/VALIDATION.md)
 
 ## What is not included
 
