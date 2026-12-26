@@ -45,6 +45,10 @@ It is a worked example, using a sample application, of how to review and deliver
 
 [Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
 <details>
 <summary><b>Results and supporting screenshots (6)</b></summary>
 
@@ -103,11 +107,17 @@ To see what would change in one of your repositories, without modifying it, run 
 
 ## Architecture
 
-![Local computer, GitHub Actions and the client's AWS account](architecture/diagrams/high-level.png)
+![Sample workload · manual deployment. HTTPS → ALB + AWS WAF → ECS Fargate. Access control · test request. Test client → AWS WAF → HTTP 403.](assets/architecture-en.svg)
+
+**What did the manual deployment verify?** The test compared two requests to the same load balancer using a temporary self-signed certificate. Deployment through GitHub Actions remains unverified.
+
+**Next validation.** Verify in staging that the deployment uses the approved image and that the previous version can be restored.
+
+[Architecture view](assets/architecture-en.svg) · [Source](terraform/modules/ecs/main.tf) · [Delivery workflow](.github/workflows/deploy.yml) · [Related screenshot](assets/aws-test/01-despliegue.png)
 
 Configuration is reviewed on your computer. GitHub Actions runs the tests, scans and approvals. The AWS part is optional: it holds Terraform's state, the permissions and, if enabled, the images and containers.
 
-[Eight diagrams](architecture/diagrams/README.md) · [Threat model](docs/THREAT-MODEL.md)
+[Eight diagrams](architecture/diagrams/README.md) · [Threat model](docs/THREAT-MODEL.md) · [Overview](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Technical details</b></summary>

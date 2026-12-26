@@ -45,6 +45,10 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entre
 
 [Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
 <details>
 <summary><b>Resultados y capturas adicionales (6)</b></summary>
 
@@ -103,11 +107,17 @@ Para ver qué cambiaría en un repositorio tuyo, sin modificarlo, usa `python -m
 
 ## Arquitectura
 
-![Equipo local, GitHub Actions y cuenta AWS del cliente](architecture/diagrams/high-level.png)
+![Aplicación de muestra · despliegue manual. HTTPS → ALB + AWS WAF → ECS Fargate. Control de acceso · solicitud de prueba. Cliente de prueba → AWS WAF → HTTP 403.](assets/architecture-es.svg)
+
+**¿Qué validó el despliegue manual?** La prueba comparó dos solicitudes contra el mismo balanceador. El certificado era temporal y autofirmado. La entrega por GitHub Actions sigue pendiente.
+
+**Próxima validación.** Verificar en un entorno de prueba que el despliegue utiliza la imagen aprobada y que se puede restaurar la versión anterior.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Código](terraform/modules/ecs/main.tf) · [Flujo de entrega](.github/workflows/deploy.yml) · [Ver captura relacionada](assets/aws-test/01-despliegue.png)
 
 La configuración se revisa en tu computador. GitHub Actions ejecuta las pruebas, los análisis y las aprobaciones. La parte de AWS es opcional: guarda el estado de Terraform, los permisos y, si se activan, las imágenes y los contenedores.
 
-[Ocho diagramas](architecture/diagrams/README.md) · [Modelo de amenazas](docs/THREAT-MODEL.md)
+[Ocho diagramas](architecture/diagrams/README.md) · [Modelo de amenazas](docs/THREAT-MODEL.md) · [Vista general](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>
