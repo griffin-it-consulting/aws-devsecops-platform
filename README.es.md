@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -34,6 +34,38 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entre
 | ¿Quién aprueba? | Permisos separados para planificar, desplegar y publicar, con aprobación de un plan concreto |
 | ¿Se puede comprobar la entrega? | Un paquete reproducible, con el hash de cada archivo y la lista de componentes |
 | ¿Cuánto costará en AWS? | Una [estimación](COST-ESTIMATION.md) con sus supuestos. Los recursos vienen desactivados |
+
+## Probada en AWS
+
+**AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
+
+![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)
+
+[Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (6)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Un contenedor Fargate en ejecución y sano detrás del balanceador |
+| Cifrado | HTTPS con TLS 1.3. El puerto 80 estaba cerrado |
+| Firewall web | WAF bloqueó una petición maliciosa simulada (403) y dejó pasar la normal (200) |
+| Imagen | El análisis de ECR terminó sin hallazgos |
+| Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+- [Despliegue y comprobaciones](assets/aws-test/01-despliegue.png)
+- [Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
+- [Firewall web WAF](assets/aws-test/04-cortafuegos-waf.png)
+- [Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
+- [Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## Pruébala
 
@@ -106,55 +138,6 @@ El hash comprueba que el archivo no cambió. No comprueba quién lo creó.
 
 </details>
 
-## Probada en AWS
-
-El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió el componente de la aplicación con el contenedor de muestra y un certificado temporal autofirmado. Usó datos ficticios y no es un proyecto de un cliente.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Servicio | Un contenedor Fargate en ejecución y sano detrás del balanceador |
-| Cifrado | HTTPS con TLS 1.3. El puerto 80 estaba cerrado |
-| Firewall web | WAF bloqueó una petición maliciosa simulada (403) y dejó pasar la normal (200) |
-| Imagen | El análisis de ECR terminó sin hallazgos |
-| Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
-
-![El firewall web bloquea la petición simulada](assets/aws-test/02-cortafuegos-bloquea.png)
-
-<div align="center"><sub>El firewall web bloquea la petición simulada</sub></div>
-
-<details>
-<summary><b>Todos los pantallazos de la consola (7)</b></summary>
-
-Los recuadros grises ocultan el número de cuenta y el usuario.
-
-![Despliegue y comprobaciones](assets/aws-test/01-despliegue.png)
-
-<div align="center"><sub>Despliegue y comprobaciones</sub></div>
-
-![Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
-
-<div align="center"><sub>Servicio de ECS</sub></div>
-
-![Firewall web WAF](assets/aws-test/04-cortafuegos-waf.png)
-
-<div align="center"><sub>Firewall web WAF</sub></div>
-
-![Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
-
-<div align="center"><sub>Balanceadores. También aparece la demostración Container</sub></div>
-
-![Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
-
-<div align="center"><sub>Imagen en ECR</sub></div>
-
-![Todo eliminado](assets/aws-test/07-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Todo eliminado</sub></div>
-
-</details>
-
-Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](docs/VALIDATION.md#aws-test--2026-12-26)
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** La aplicación y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -186,7 +169,7 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
+**Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -196,7 +179,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

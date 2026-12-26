@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -34,6 +34,38 @@ It is a worked example, using a sample application, of how to review and deliver
 | Who approves? | Separate permissions to plan, deploy and publish, with approval of one specific plan |
 | Can the delivery be checked? | A reproducible package, with a hash for each file and a component list |
 | What will it cost in AWS? | An [estimate](COST-ESTIMATION.md) with its assumptions. Resources are off by default |
+
+## Tested in AWS
+
+**AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
+
+![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)
+
+[Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (6)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Service | One Fargate container running and healthy behind the load balancer |
+| Encryption | HTTPS with TLS 1.3. Port 80 was closed |
+| Web firewall | WAF blocked a simulated malicious request (403) and let the normal one through (200) |
+| Image | The ECR scan finished with no findings |
+| Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+- [Deployment and checks](assets/aws-test/01-despliegue.png)
+- [ECS service](assets/aws-test/03-servicio-ecs.png)
+- [WAF web firewall](assets/aws-test/04-cortafuegos-waf.png)
+- [Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
+- [Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## Try it
 
@@ -106,55 +138,6 @@ The hash checks that the file did not change. It does not check who created it.
 
 </details>
 
-## Tested in AWS
-
-On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the workload component with the sample application and a temporary self-signed certificate. It used fictitious data and is not a client project.
-
-| What was tested | Result |
-| --- | --- |
-| Service | One Fargate container running and healthy behind the load balancer |
-| Encryption | HTTPS with TLS 1.3. Port 80 was closed |
-| Web firewall | WAF blocked a simulated malicious request (403) and let the normal one through (200) |
-| Image | The ECR scan finished with no findings |
-| Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
-
-![The web firewall blocks the simulated request](assets/aws-test/02-cortafuegos-bloquea.png)
-
-<div align="center"><sub>The web firewall blocks the simulated request</sub></div>
-
-<details>
-<summary><b>All the console screenshots (7)</b></summary>
-
-The console is in Spanish. Grey boxes hide the account number and user.
-
-![Deployment and checks](assets/aws-test/01-despliegue.png)
-
-<div align="center"><sub>Deployment and checks</sub></div>
-
-![ECS service](assets/aws-test/03-servicio-ecs.png)
-
-<div align="center"><sub>ECS service</sub></div>
-
-![WAF web firewall](assets/aws-test/04-cortafuegos-waf.png)
-
-<div align="center"><sub>WAF web firewall</sub></div>
-
-![Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
-
-<div align="center"><sub>Load balancers. It also shows the Container demonstration</sub></div>
-
-![Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
-
-<div align="center"><sub>Image in ECR</sub></div>
-
-![Everything deleted](assets/aws-test/07-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Everything deleted</sub></div>
-
-</details>
-
-It worked during a short test. That does not make it ready for production. [Conditions and full record](docs/VALIDATION.md#aws-test--2026-12-26)
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The application and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -186,7 +169,7 @@ The same checks run on every change.
 
 ## Contact
 
-**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which language you use, what fails or worries you today and where your application is published.
+**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which language you use, what fails or worries you today and where your application is published.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -196,7 +179,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
