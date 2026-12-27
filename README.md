@@ -18,16 +18,16 @@
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/04-cortafuegos-waf.png"><img alt="WAF web firewall" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>WAF web firewall</sub></td>
-<td valign="top"><a href="assets/aws-test/01-despliegue.png"><img alt="Deployment and checks" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Deployment and checks</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/2"><img alt="WAF web firewall" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>WAF web firewall · <a href="assets/aws-test/04-cortafuegos-waf.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/3"><img alt="Deployment and checks" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Deployment and checks · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
 

@@ -18,16 +18,16 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/04-cortafuegos-waf.png"><img alt="Firewall web WAF" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>Firewall web WAF</sub></td>
-<td valign="top"><a href="assets/aws-test/01-despliegue.png"><img alt="Despliegue y comprobaciones" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Despliegue y comprobaciones</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/2"><img alt="Firewall web WAF" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>Firewall web WAF · <a href="assets/aws-test/04-cortafuegos-waf.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/3"><img alt="Despliegue y comprobaciones" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Despliegue y comprobaciones · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
 
