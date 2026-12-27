@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS DevSecOps Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS 02/07 · AWS DevSecOps Platform" width="100%"></a>
 
 # AWS DevSecOps Platform
 
-**Verify HTTPS access to a Fargate application and document the checks that run before release.**
+**Can AWS WAF block a simulated attack while allowing normal HTTPS traffic?**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Test evidence (7)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Español](README.es.md) · [Test evidence (7)](#tested-in-aws) · [Architecture](#architecture) · [Try it](#try-it) · [Scope](#scope) · [Contact](#contact)
 
 </div>
 
 ## Tested in AWS
 
+The application returned **HTTP 200** for a normal request. AWS WAF blocked the simulated attack with **HTTP 403**. [Screenshot](assets/aws-test/02-cortafuegos-bloquea.png)
+
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-| Check | Evidence | Source |
-| --- | --- | --- |
-| Test | AWS WAF allowed the normal request (200) and blocked the simulated one (403). | [Screenshot](assets/aws-test/02-cortafuegos-bloquea.png) |
-| Result | TLS 1.3 and one healthy Fargate task behind the load balancer. | [Record](docs/VALIDATION.md#aws-test--2026-12-26) |
-| Cleanup | 43 resources created and 43 removed with Terraform. | [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
-| Security | Source, dependency, infrastructure and sample image scans. | [Scan](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
-| Limit | Deployment was manual. Automated delivery and rollback remain untested. | [Scope](#scope) |
+| Check | Observed result and evidence |
+| --- | --- |
+| **HTTPS** | TLS 1.3 and one healthy Fargate task behind the load balancer. [Record](docs/VALIDATION.md#aws-test--2026-12-26) |
+| **Cleanup** | 43 resources created and 43 removed with Terraform. [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
+| **Security** | Source, dependency, infrastructure and sample image scans. [Scan](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+
+> **Test boundary.** Deployment was manual. Automated delivery and rollback remain untested. [Scope](#scope)
 
 [Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
 
@@ -145,6 +147,8 @@ It is a worked example, using a sample application, of how to review and deliver
 
 ## Try it
 
+Validate the Professional configuration and the release package locally. The WAF results below the banner come from a separate AWS test.
+
 <details>
 <summary><b>Run the local test step by step</b></summary>
 
@@ -184,6 +188,8 @@ To see what would change in one of your repositories, without modifying it, run 
 
 ## Scope
 
+[Full validation record](docs/VALIDATION.md) · Coverage, risks and open checks
+
 <details>
 <summary><b>Coverage, previous checks and limitations</b></summary>
 
@@ -212,28 +218,38 @@ The same checks run on every change.
 
 **Costs and safety.** Running it on your computer creates no AWS charges. The tool starts in Development Mode, which blocks AWS operations. Enabling the AWS part would create charges, and GitHub Actions may charge for minutes depending on your plan. Read the [deployment guide](docs/DEPLOYMENT.md) and the [security notes](SECURITY.md) first. Plans that delete or replace resources are rejected and need a separate procedure.
 
-[Full validation record](docs/VALIDATION.md)
-
 </details>
 
 ## Contact
 
-**Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which language you use, what fails or worries you today and where your application is published.
+Identify the release workflow and the conditions that should trigger a rollback.
 
-Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+**[Request a review](https://griffin-it-consulting.github.io/?lang=en#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
 
 **License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
 ## Author
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=en)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-More demonstrations: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform) &nbsp;·&nbsp; [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
+[01 · Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation) &nbsp; → &nbsp; **02 / 07** &nbsp; → &nbsp; [03 · Container Platform](https://github.com/griffin-it-consulting/aws-container-platform)
 
 </div>

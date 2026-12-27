@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS DevSecOps Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS 02/07 · AWS DevSecOps Platform" width="100%"></a>
 
 # AWS DevSecOps Platform
 
-**Verificar el acceso HTTPS a una aplicación en Fargate y documentar qué controles se ejecutan antes de publicarla.**
+**¿Puede AWS WAF bloquear un ataque simulado y permitir el tráfico HTTPS normal?**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Evidencia (7)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[English](README.md) · [Evidencia (7)](#probada-en-aws) · [Arquitectura](#arquitectura) · [Pruébala](#pruébala) · [Alcance](#alcance) · [Contacto](#contacto)
 
 </div>
 
 ## Probada en AWS
 
+La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó el ataque simulado con **HTTP 403**. [Captura](assets/aws-test/02-cortafuegos-bloquea.png)
+
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-| Control | Evidencia | Fuente |
-| --- | --- | --- |
-| Prueba | AWS WAF permitió la petición normal (200) y bloqueó la simulada (403). | [Captura](assets/aws-test/02-cortafuegos-bloquea.png) |
-| Resultado | TLS 1.3 y una tarea de Fargate saludable detrás del balanceador. | [Registro](docs/VALIDATION.md#aws-test--2026-12-26) |
-| Retiro | 43 recursos creados y 43 eliminados con Terraform. | [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
-| Seguridad | Análisis del código, dependencias, infraestructura e imagen de ejemplo. | [Análisis](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
-| Límite | El despliegue fue manual. Falta probar la entrega y la reversión automáticas. | [Alcance](#alcance) |
+| Control | Resultado y evidencia |
+| --- | --- |
+| **HTTPS** | TLS 1.3 y una tarea de Fargate saludable detrás del balanceador. [Registro](docs/VALIDATION.md#aws-test--2026-12-26) |
+| **Retiro** | 43 recursos creados y 43 eliminados con Terraform. [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
+| **Seguridad** | Análisis del código, dependencias, infraestructura e imagen de ejemplo. [Análisis](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+
+> **Límite de la prueba.** El despliegue fue manual. Falta probar la entrega y la reversión automáticas. [Alcance](#alcance)
 
 [Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
 
@@ -145,6 +147,8 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entre
 
 ## Pruébala
 
+Valida la configuración Professional y el paquete de distribución en local. Los resultados de WAF provienen de una prueba aparte en AWS.
+
 <details>
 <summary><b>Reproducir la prueba local paso a paso</b></summary>
 
@@ -184,6 +188,8 @@ Para ver qué cambiaría en un repositorio tuyo, sin modificarlo, usa `python -m
 
 ## Alcance
 
+[Registro completo de validación](docs/VALIDATION.md) · Cobertura, riesgos y comprobaciones pendientes
+
 <details>
 <summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
@@ -212,28 +218,38 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS. La herramienta comienza en Development Mode, que bloquea las operaciones en AWS. Activar la parte de AWS sí generaría cargos, y GitHub Actions puede cobrar minutos según tu plan. Lee antes la [guía de despliegue](docs/DEPLOYMENT.md) y las [notas de seguridad](SECURITY.md). Los planes que eliminan o reemplazan recursos se rechazan y requieren un procedimiento aparte.
 
-[Registro completo de validación](docs/VALIDATION.md)
-
 </details>
 
 ## Contacto
 
-**Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
+Indica qué flujo de publicación usas y qué condiciones deberían activar una reversión.
 
-Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+**[Solicitar una revisión](https://griffin-it-consulting.github.io/?lang=es#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-devsecops-platform/releases/tag/v1.0.0)
 
 **Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
 ## Autor
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=es)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-Más demostraciones: [Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
+[01 · Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) &nbsp; → &nbsp; **02 / 07** &nbsp; → &nbsp; [03 · Container Platform](https://github.com/griffin-it-consulting/aws-container-platform/blob/main/README.es.md)
 
 </div>
