@@ -8,9 +8,52 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (7)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en AWS
+
+**AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
+
+![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/04-cortafuegos-waf.png"><img alt="Firewall web WAF" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>Firewall web WAF</sub></td>
+<td valign="top"><a href="assets/aws-test/01-despliegue.png"><img alt="Despliegue y comprobaciones" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Despliegue y comprobaciones</sub></td>
+</tr>
+</table>
+
+[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Un contenedor Fargate en ejecución y sano detrás del balanceador |
+| Cifrado | HTTPS con TLS 1.3. El puerto 80 estaba cerrado |
+| Firewall web | WAF bloqueó una petición maliciosa simulada (403) y dejó pasar la normal (200) |
+| Imagen | El análisis de ECR terminó sin hallazgos |
+| Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+**Más capturas**
+
+- [Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
+- [Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
+- [Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## El problema
 
@@ -34,42 +77,6 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entre
 | ¿Quién aprueba? | Permisos separados para planificar, desplegar y publicar, con aprobación de un plan concreto |
 | ¿Se puede comprobar la entrega? | Un paquete reproducible, con el hash de cada archivo y la lista de componentes |
 | ¿Cuánto costará en AWS? | Una [estimación](COST-ESTIMATION.md) con sus supuestos. Los recursos vienen desactivados |
-
-## Probada en AWS
-
-**AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
-
-26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
-
-![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)
-
-[Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Resultados y capturas adicionales (6)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Servicio | Un contenedor Fargate en ejecución y sano detrás del balanceador |
-| Cifrado | HTTPS con TLS 1.3. El puerto 80 estaba cerrado |
-| Firewall web | WAF bloqueó una petición maliciosa simulada (403) y dejó pasar la normal (200) |
-| Imagen | El análisis de ECR terminó sin hallazgos |
-| Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
-
-Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-- [Despliegue y comprobaciones](assets/aws-test/01-despliegue.png)
-- [Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
-- [Firewall web WAF](assets/aws-test/04-cortafuegos-waf.png)
-- [Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
-- [Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
-
-</details>
 
 ## Pruébala
 

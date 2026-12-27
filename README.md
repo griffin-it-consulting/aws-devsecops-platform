@@ -8,9 +8,52 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
-[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (7)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested in AWS
+
+**AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
+
+![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/04-cortafuegos-waf.png"><img alt="WAF web firewall" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>WAF web firewall</sub></td>
+<td valign="top"><a href="assets/aws-test/01-despliegue.png"><img alt="Deployment and checks" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Deployment and checks</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Service | One Fargate container running and healthy behind the load balancer |
+| Encryption | HTTPS with TLS 1.3. Port 80 was closed |
+| Web firewall | WAF blocked a simulated malicious request (403) and let the normal one through (200) |
+| Image | The ECR scan finished with no findings |
+| Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+**Additional screenshots**
+
+- [ECS service](assets/aws-test/03-servicio-ecs.png)
+- [Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
+- [Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
+
+</details>
 
 ## The problem
 
@@ -34,42 +77,6 @@ It is a worked example, using a sample application, of how to review and deliver
 | Who approves? | Separate permissions to plan, deploy and publish, with approval of one specific plan |
 | Can the delivery be checked? | A reproducible package, with a hash for each file and a component list |
 | What will it cost in AWS? | An [estimate](COST-ESTIMATION.md) with its assumptions. Resources are off by default |
-
-## Tested in AWS
-
-**AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
-
-26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
-
-![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)
-
-[Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>Results and supporting screenshots (6)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Service | One Fargate container running and healthy behind the load balancer |
-| Encryption | HTTPS with TLS 1.3. Port 80 was closed |
-| Web firewall | WAF blocked a simulated malicious request (403) and let the normal one through (200) |
-| Image | The ECR scan finished with no findings |
-| Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
-
-The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-- [Deployment and checks](assets/aws-test/01-despliegue.png)
-- [ECS service](assets/aws-test/03-servicio-ecs.png)
-- [WAF web firewall](assets/aws-test/04-cortafuegos-waf.png)
-- [Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
-- [Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
-- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
-
-</details>
 
 ## Try it
 
