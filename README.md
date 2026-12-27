@@ -4,7 +4,7 @@
 
 # AWS DevSecOps Platform
 
-**Check every change to your software in GitHub, and define who approves its delivery, before it reaches production.**
+**Verify HTTPS access to a Fargate application and document the checks that run before release.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
@@ -14,11 +14,24 @@
 
 ## Tested in AWS
 
-**AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
-
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | AWS WAF allowed the normal request (200) and blocked the simulated one (403). | [Screenshot](assets/aws-test/02-cortafuegos-bloquea.png) |
+| Result | TLS 1.3 and one healthy Fargate task behind the load balancer. | [Record](docs/VALIDATION.md#aws-test--2026-12-26) |
+| Cleanup | 43 resources created and 43 removed with Terraform. | [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
+| Security | Source, dependency, infrastructure and sample image scans. | [Scan](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+| Limit | Deployment was manual. Automated delivery and rollback remain untested. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/3"><img alt="Deployment and checks" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Deployment and checks · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Full-size screenshot](assets/aws-test/02-cortafuegos-bloquea.png) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -55,62 +59,18 @@ The test used demo data in the author’s AWS account. The environment was taken
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-Your team already uses GitHub and wants to release changes more often. Before automating that, someone has to answer:
+[Automated checks](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163380) · [Security](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) · [0e4a7ef](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/0e4a7ef8c0985173deb3a68f1d723702cdd062c6)
 
-- What is checked automatically before a change is accepted?
-- How do you catch a password or a vulnerable dependency in time?
-- Who approves what reaches production?
-- How do you show that what was released is what was reviewed?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-When every repository solves this its own way, checks get skipped or nobody maintains them.
+**GitHub Actions** · [Credential-isolated validation on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
 
-## What this demonstration delivers
+These checks deploy no resources. The CloudShell screenshot records a separate test.
 
-It is a worked example, using a sample application, of how to review and deliver changes with GitHub Actions under the same rules in every repository.
-
-| Question | What you can look at |
-| --- | --- |
-| What is checked? | [Public results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions) of tests and security scans on every change |
-| How is a repository added? | A preview of which files would change, without modifying them |
-| Who approves? | Separate permissions to plan, deploy and publish, with approval of one specific plan |
-| Can the delivery be checked? | A reproducible package, with a hash for each file and a component list |
-| What will it cost in AWS? | An [estimate](COST-ESTIMATION.md) with its assumptions. Resources are off by default |
-
-## Try it
-
-Everything here runs on your computer. You need Git and Python 3.10–3.14. No AWS account is needed and nothing is created in AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-devsecops-platform.git
-cd aws-devsecops-platform
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m devsecops configure --profile professional
-.\.venv\Scripts\python.exe -m devsecops validate
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_platform.py -k distribution -v
-```
-
-If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-devsecops-platform.git
-cd aws-devsecops-platform
-bash scripts/install.sh
-.venv/bin/python -m devsecops configure --profile professional
-.venv/bin/python -m devsecops validate
-.venv/bin/python -m unittest discover -s tests -p test_platform.py -k distribution -v
-```
-
-`validate` checks the configuration and runs the Python tests. The last command builds the package twice and confirms that both copies are identical.
-
-To see what would change in one of your repositories, without modifying it, run `python -m devsecops install --into PATH --dry-run` with the same virtual environment's Python.
-
-[Full quick start](QUICKSTART.md) · [Configuration](docs/CONFIGURATION.md)
+</details>
 
 ## Architecture
 
@@ -155,7 +115,77 @@ The hash checks that the file did not change. It does not check who created it.
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+Your team already uses GitHub and wants to release changes more often. Before automating that, someone has to answer:
+
+- What is checked automatically before a change is accepted?
+- How do you catch a password or a vulnerable dependency in time?
+- Who approves what reaches production?
+- How do you show that what was released is what was reviewed?
+
+When every repository solves this its own way, checks get skipped or nobody maintains them.
+
+## What this demonstration delivers
+
+It is a worked example, using a sample application, of how to review and deliver changes with GitHub Actions under the same rules in every repository.
+
+| Question | What you can look at |
+| --- | --- |
+| What is checked? | [Public results](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions) of tests and security scans on every change |
+| How is a repository added? | A preview of which files would change, without modifying them |
+| Who approves? | Separate permissions to plan, deploy and publish, with approval of one specific plan |
+| Can the delivery be checked? | A reproducible package, with a hash for each file and a component list |
+| What will it cost in AWS? | An [estimate](COST-ESTIMATION.md) with its assumptions. Resources are off by default |
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Everything here runs on your computer. You need Git and Python 3.10–3.14. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m devsecops configure --profile professional
+.\.venv\Scripts\python.exe -m devsecops validate
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
+bash scripts/install.sh
+.venv/bin/python -m devsecops configure --profile professional
+.venv/bin/python -m devsecops validate
+.venv/bin/python -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+`validate` checks the configuration and runs the Python tests. The last command builds the package twice and confirms that both copies are identical.
+
+To see what would change in one of your repositories, without modifying it, run `python -m devsecops install --into PATH --dry-run` with the same virtual environment's Python.
+
+[Full quick start](QUICKSTART.md) · [Configuration](docs/CONFIGURATION.md)
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The application and configurations are examples. They do not come from a client, and this repository reports no client results.
 
@@ -184,6 +214,8 @@ The same checks run on every change.
 
 [Full validation record](docs/VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your GitHub Actions.** It can start with a single repository. The result can be a list of problems, the proposed changes and the checks that are missing. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which language you use, what fails or worries you today and where your application is published.
@@ -196,7 +228,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

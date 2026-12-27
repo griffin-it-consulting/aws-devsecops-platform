@@ -4,7 +4,7 @@
 
 # AWS DevSecOps Platform
 
-**Comprueba cada cambio de tu software en GitHub, y define quién aprueba su entrega, antes de que llegue a producción.**
+**Verificar el acceso HTTPS a una aplicación en Fargate y documentar qué controles se ejecutan antes de publicarla.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml)
 
@@ -14,11 +14,24 @@
 
 ## Probada en AWS
 
-**AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
-
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
+| Control | Evidencia | Fuente |
+| --- | --- | --- |
+| Prueba | AWS WAF permitió la petición normal (200) y bloqueó la simulada (403). | [Captura](assets/aws-test/02-cortafuegos-bloquea.png) |
+| Resultado | TLS 1.3 y una tarea de Fargate saludable detrás del balanceador. | [Registro](docs/VALIDATION.md#aws-test--2026-12-26) |
+| Retiro | 43 recursos creados y 43 eliminados con Terraform. | [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
+| Seguridad | Análisis del código, dependencias, infraestructura e imagen de ejemplo. | [Análisis](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+| Límite | El despliegue fue manual. Falta probar la entrega y la reversión automáticas. | [Alcance](#alcance) |
+
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)
+
+<details>
+<summary><b>Resultados completos y capturas originales</b></summary>
+
+**AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/3"><img alt="Despliegue y comprobaciones" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Despliegue y comprobaciones · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Ampliar captura](assets/aws-test/02-cortafuegos-bloquea.png) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Ver resultados y alcance de la prueba</b></summary>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -55,62 +59,18 @@ Prueba temporal en la cuenta del autor con datos de demostración. El entorno se
 
 </details>
 
-## El problema
+### Verificación en GitHub Actions
 
-Tu equipo ya usa GitHub y quiere publicar cambios más seguido. Antes de automatizarlo, alguien tiene que responder:
+[Pruebas automatizadas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163380) · [Seguridad](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) · [0e4a7ef](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/0e4a7ef8c0985173deb3a68f1d723702cdd062c6)
 
-- ¿Qué se comprueba automáticamente antes de aceptar un cambio?
-- ¿Cómo se detecta una contraseña o una dependencia vulnerable a tiempo?
-- ¿Quién aprueba lo que llega a producción?
-- ¿Cómo se demuestra que lo publicado es lo que se revisó?
+<details>
+<summary><b>Ejecución de referencia y metodología</b></summary>
 
-Cuando cada repositorio lo resuelve a su manera, los controles se saltan o nadie los mantiene.
+**GitHub Actions** · [Validación sin credenciales en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51960443926) · [c77e249](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/c77e2497a9d3cdcc15d1af66819a12f16fe2f8ff)
 
-## Qué entrega esta demostración
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
 
-Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entregar cambios con GitHub Actions usando las mismas reglas en todos los repositorios.
-
-| Pregunta | Qué puedes revisar |
-| --- | --- |
-| ¿Qué se comprueba? | [Resultados públicos](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions) de pruebas y análisis de seguridad en cada cambio |
-| ¿Cómo se incorpora un repositorio? | Una vista previa que muestra qué archivos cambiaría, sin modificarlos |
-| ¿Quién aprueba? | Permisos separados para planificar, desplegar y publicar, con aprobación de un plan concreto |
-| ¿Se puede comprobar la entrega? | Un paquete reproducible, con el hash de cada archivo y la lista de componentes |
-| ¿Cuánto costará en AWS? | Una [estimación](COST-ESTIMATION.md) con sus supuestos. Los recursos vienen desactivados |
-
-## Pruébala
-
-Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10–3.14. No hace falta una cuenta de AWS y no se crea nada en AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-devsecops-platform.git
-cd aws-devsecops-platform
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m devsecops configure --profile professional
-.\.venv\Scripts\python.exe -m devsecops validate
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_platform.py -k distribution -v
-```
-
-Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-devsecops-platform.git
-cd aws-devsecops-platform
-bash scripts/install.sh
-.venv/bin/python -m devsecops configure --profile professional
-.venv/bin/python -m devsecops validate
-.venv/bin/python -m unittest discover -s tests -p test_platform.py -k distribution -v
-```
-
-`validate` comprueba la configuración y ejecuta las pruebas de Python. El último comando construye el paquete dos veces y confirma que ambos son idénticos.
-
-Para ver qué cambiaría en un repositorio tuyo, sin modificarlo, usa `python -m devsecops install --into RUTA --dry-run` con el mismo Python del entorno virtual.
-
-[Inicio rápido completo](QUICKSTART.md) (en inglés) · [Guía operativa](docs/GUIA-OPERATIVA.es.md)
+</details>
 
 ## Arquitectura
 
@@ -155,7 +115,77 @@ El hash comprueba que el archivo no cambió. No comprueba quién lo creó.
 
 </details>
 
+<details>
+<summary><b>Problema, decisiones y entregables</b></summary>
+
+## El problema
+
+Tu equipo ya usa GitHub y quiere publicar cambios más seguido. Antes de automatizarlo, alguien tiene que responder:
+
+- ¿Qué se comprueba automáticamente antes de aceptar un cambio?
+- ¿Cómo se detecta una contraseña o una dependencia vulnerable a tiempo?
+- ¿Quién aprueba lo que llega a producción?
+- ¿Cómo se demuestra que lo publicado es lo que se revisó?
+
+Cuando cada repositorio lo resuelve a su manera, los controles se saltan o nadie los mantiene.
+
+## Qué entrega esta demostración
+
+Es un ejemplo completo, con una aplicación de muestra, de cómo revisar y entregar cambios con GitHub Actions usando las mismas reglas en todos los repositorios.
+
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿Qué se comprueba? | [Resultados públicos](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions) de pruebas y análisis de seguridad en cada cambio |
+| ¿Cómo se incorpora un repositorio? | Una vista previa que muestra qué archivos cambiaría, sin modificarlos |
+| ¿Quién aprueba? | Permisos separados para planificar, desplegar y publicar, con aprobación de un plan concreto |
+| ¿Se puede comprobar la entrega? | Un paquete reproducible, con el hash de cada archivo y la lista de componentes |
+| ¿Cuánto costará en AWS? | Una [estimación](COST-ESTIMATION.md) con sus supuestos. Los recursos vienen desactivados |
+
+</details>
+
+## Pruébala
+
+<details>
+<summary><b>Reproducir la prueba local paso a paso</b></summary>
+
+Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10–3.14. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone -c core.longpaths=true https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m devsecops configure --profile professional
+.\.venv\Scripts\python.exe -m devsecops validate
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-devsecops-platform.git
+cd aws-devsecops-platform
+bash scripts/install.sh
+.venv/bin/python -m devsecops configure --profile professional
+.venv/bin/python -m devsecops validate
+.venv/bin/python -m unittest discover -s tests -p test_platform.py -k distribution -v
+```
+
+`validate` comprueba la configuración y ejecuta las pruebas de Python. El último comando construye el paquete dos veces y confirma que ambos son idénticos.
+
+Para ver qué cambiaría en un repositorio tuyo, sin modificarlo, usa `python -m devsecops install --into RUTA --dry-run` con el mismo Python del entorno virtual.
+
+[Inicio rápido completo](QUICKSTART.md) (en inglés) · [Guía operativa](docs/GUIA-OPERATIVA.es.md)
+
+</details>
+
 ## Alcance
+
+<details>
+<summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
 **Esto es una demostración con datos ficticios.** La aplicación y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
@@ -184,6 +214,8 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 [Registro completo de validación](docs/VALIDATION.md)
 
+</details>
+
 ## Contacto
 
 **Siguiente paso: una revisión de tus GitHub Actions.** Puede empezar con un solo repositorio. El resultado puede ser una lista de problemas, los cambios propuestos y las comprobaciones que faltan. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué lenguaje usas, qué falla o preocupa hoy y dónde se publica tu aplicación.
@@ -196,7 +228,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
