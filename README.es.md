@@ -14,33 +14,59 @@
 
 ## Probada en AWS
 
-La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó el ataque simulado con **HTTP 403**. [Captura](assets/aws-test/02-cortafuegos-bloquea.png)
+La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó el ataque simulado con **HTTP 403**.
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **HTTPS** | TLS 1.3 y una tarea de Fargate saludable detrás del balanceador. [Registro](docs/VALIDATION.md#aws-test--2026-12-26) |
-| **Retiro** | 43 recursos creados y 43 eliminados con Terraform. [Captura](assets/aws-test/07-eliminado-y-comprobado.png) |
-| **Seguridad** | Análisis del código, dependencias, infraestructura e imagen de ejemplo. [Análisis](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+<p><a href="assets/aws-test/02-cortafuegos-bloquea.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · AWS WAF · 403 solicitud bloqueada. Solicitud normal HTTP 200. Host simulado HTTP 403. Conexión HTTPS TLS 1.3.">
+  </picture>
+</a></p>
+
+[Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Ver las 7 capturas originales</b></summary>
+
+**01 · Respuestas HTTP y versión de TLS**
+
+[![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png)
+
+[PNG · 1305 × 755](assets/aws-test/02-cortafuegos-bloquea.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)
+
+**02 · Configuración de AWS WAF**
+
+[![Configuración de AWS WAF](assets/aws-test/04-cortafuegos-waf.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/04-cortafuegos-waf.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-cortafuegos-waf.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/2)
+
+**03 · Despliegue y comprobaciones**
+
+[![Despliegue y comprobaciones](assets/aws-test/01-despliegue.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/01-despliegue.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/3)
+
+**Otras capturas**
+
+- [Servicio de ECS](assets/aws-test/03-servicio-ecs.png) · 1305 × 755
+- [Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png) · 1305 × 755
+- [Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png) · 1305 × 755
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **HTTPS** · TLS 1.3 y una tarea de Fargate saludable detrás del balanceador. [Registro](docs/VALIDATION.md#aws-test--2026-12-26)
+- **Limpieza** · 43 recursos creados y 43 eliminados con Terraform. [Captura](assets/aws-test/07-eliminado-y-comprobado.png)
+- **Seguridad** · Análisis del código, dependencias, infraestructura e imagen de ejemplo. [Análisis](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402)
 
 > **Límite de la prueba.** El despliegue fue manual. Falta probar la entrega y la reversión automáticas. [Alcance](#alcance)
 
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Registro de validación](docs/VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **AWS WAF permitió la solicitud normal y bloqueó la de prueba.** La aplicación respondió `200` a la solicitud normal. WAF devolvió `403` ante una cabecera `Host` simulada. El despliegue fue manual con un certificado temporal autofirmado. La prueba no ejecutó el flujo de entrega de GitHub Actions.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/2"><img alt="Firewall web WAF" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>Firewall web WAF · <a href="assets/aws-test/04-cortafuegos-waf.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/3"><img alt="Despliegue y comprobaciones" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Despliegue y comprobaciones · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -51,13 +77,6 @@ La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó e
 | Eliminación | 43 recursos creados y 43 eliminados, además de los auxiliares creados a mano |
 
 Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-**Más capturas**
-
-- [Servicio de ECS](assets/aws-test/03-servicio-ecs.png)
-- [Balanceadores. También aparece la demostración Container](assets/aws-test/05-balanceador.png)
-- [Imagen en ECR](assets/aws-test/06-imagen-en-ecr.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/07-eliminado-y-comprobado.png)
 
 </details>
 

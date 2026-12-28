@@ -14,33 +14,59 @@
 
 ## Tested in AWS
 
-The application returned **HTTP 200** for a normal request. AWS WAF blocked the simulated attack with **HTTP 403**. [Screenshot](assets/aws-test/02-cortafuegos-bloquea.png)
+The application returned **HTTP 200** for a normal request. AWS WAF blocked the simulated attack with **HTTP 403**.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **HTTPS** | TLS 1.3 and one healthy Fargate task behind the load balancer. [Record](docs/VALIDATION.md#aws-test--2026-12-26) |
-| **Cleanup** | 43 resources created and 43 removed with Terraform. [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png) |
-| **Security** | Source, dependency, infrastructure and sample image scans. [Scan](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402) |
+<p><a href="assets/aws-test/02-cortafuegos-bloquea.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · AWS WAF · 403 request blocked. Normal request HTTP 200. Spoofed Host HTTP 403. HTTPS connection TLS 1.3.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>View all 7 original screenshots</b></summary>
+
+**01 · HTTP responses and TLS version**
+
+[![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png)
+
+[PNG · 1305 × 755](assets/aws-test/02-cortafuegos-bloquea.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)
+
+**02 · AWS WAF configuration**
+
+[![AWS WAF configuration](assets/aws-test/04-cortafuegos-waf.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/04-cortafuegos-waf.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-cortafuegos-waf.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/2)
+
+**03 · Deployment checks**
+
+[![Deployment checks](assets/aws-test/01-despliegue.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/01-despliegue.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/3)
+
+**More screenshots**
+
+- [ECS service](assets/aws-test/03-servicio-ecs.png) · 1305 × 755
+- [Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png) · 1305 × 755
+- [Image in ECR](assets/aws-test/06-imagen-en-ecr.png) · 1305 × 755
+- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **HTTPS** · TLS 1.3 and one healthy Fargate task behind the load balancer. [Record](docs/VALIDATION.md#aws-test--2026-12-26)
+- **Cleanup** · 43 resources created and 43 removed with Terraform. [Screenshot](assets/aws-test/07-eliminado-y-comprobado.png)
+- **Security** · Source, dependency, infrastructure and sample image scans. [Scan](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/52077163402)
 
 > **Test boundary.** Deployment was manual. Automated delivery and rollback remain untested. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Validation record](docs/VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](assets/aws-test/02-cortafuegos-bloquea.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **AWS WAF allowed the normal request and blocked the simulated one.** The application returned `200` for a normal request. WAF returned `403` for a simulated invalid `Host` header. This manual deployment used a temporary self-signed certificate. It did not exercise the GitHub Actions deployment workflow.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/2"><img alt="WAF web firewall" width="400" src="assets/aws-test/04-cortafuegos-waf.png"></a><br><sub>WAF web firewall · <a href="assets/aws-test/04-cortafuegos-waf.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/3"><img alt="Deployment and checks" width="400" src="assets/aws-test/01-despliegue.png"></a><br><sub>Deployment and checks · <a href="assets/aws-test/01-despliegue.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -51,13 +77,6 @@ The application returned **HTTP 200** for a normal request. AWS WAF blocked the 
 | Removal | 43 resources created and 43 deleted, plus the auxiliary ones created by hand |
 
 The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-**Additional screenshots**
-
-- [ECS service](assets/aws-test/03-servicio-ecs.png)
-- [Load balancers. It also shows the Container demonstration](assets/aws-test/05-balanceador.png)
-- [Image in ECR](assets/aws-test/06-imagen-en-ecr.png)
-- [Resource cleanup and final checks](assets/aws-test/07-eliminado-y-comprobado.png)
 
 </details>
 
