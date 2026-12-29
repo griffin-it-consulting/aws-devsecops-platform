@@ -14,20 +14,11 @@
 
 ## Del código al servicio
 
-```mermaid
-flowchart TB
-    C["Cambio"] --> T["Pruebas"] --> S["Análisis de<br/>código,<br/>secretos,<br/>Terraform e<br/>imagen"]
-    S -.-> O["OIDC, sin<br/>claves<br/>guardadas"]
-    O -.-> F["Firma y<br/>publicación"] -.-> P["Plan aprobado"] -.-> E
-    subgraph AWS[Desplegado a mano el 26 dic 2026]
-        W["WAF"] --> B["Balanceador<br/>HTTPS"] --> E["ECS Fargate"]
-    end
-    E -.->|si falla| R["Volver a la<br/>versión<br/>anterior"]
-    classDef listo stroke-dasharray: 5 5
-    class O,F,P,R listo
-```
+![La entrega con OIDC sigue a las pruebas de GitHub. En la prueba manual, WAF filtró HTTPS en el balanceador antes de la tarea privada.](assets/architecture-es.svg)
 
-Continuo: ya funciona o se probó. Punteado: escrito y probado sin AWS.
+WAF evalúa las solicitudes en el balanceador. La prueba manual usó un certificado temporal. Falta probar la entrega automática de extremo a extremo.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](.github/workflows/deploy.yml) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="probada-en-aws"></a>
 

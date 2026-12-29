@@ -87,7 +87,7 @@ These checks deploy no resources. The CloudShell screenshot records a separate t
 
 ## Architecture
 
-![Sample workload · manual deployment. HTTPS → ALB + AWS WAF → ECS Fargate. Access control · test request. Test client → AWS WAF → HTTP 403.](../assets/architecture-en.svg)
+![GitHub checks precede a proposed OIDC release. In the manual test, WAF filtered HTTPS at the load balancer before traffic reached a private task.](../assets/architecture-en.svg)
 
 **What did the manual deployment verify?** The test compared two requests to the same load balancer using a temporary self-signed certificate. Deployment through GitHub Actions remains unverified.
 

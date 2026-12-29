@@ -14,20 +14,11 @@
 
 ## From code to service
 
-```mermaid
-flowchart TB
-    C["Change"] --> T["Tests"] --> S["Code, secret,<br/>Terraform and<br/>image scans"]
-    S -.-> O["OIDC, no<br/>stored keys"]
-    O -.-> F["Sign and<br/>publish"] -.-> P["Approved plan"] -.-> E
-    subgraph AWS[Deployed by hand on Dec 26, 2026]
-        W["WAF"] --> B["HTTPS load<br/>balancer"] --> E["ECS Fargate"]
-    end
-    E -.->|on failure| R["Return to the<br/>previous<br/>version"]
-    classDef ready stroke-dasharray: 5 5
-    class O,F,P,R ready
-```
+![GitHub checks precede a proposed OIDC release. In the manual test, WAF filtered HTTPS at the load balancer before traffic reached a private task.](assets/architecture-en.svg)
 
-Solid: works today or was tested. Dashed: written and tested without AWS.
+WAF evaluates requests at the load balancer. The manual test used a temporary certificate. Automated delivery still needs an end-to-end run.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](.github/workflows/deploy.yml) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="tested-in-aws"></a>
 
