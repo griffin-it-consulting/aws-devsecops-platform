@@ -78,6 +78,11 @@
       "type": "string",
       "description": "Customer KMS key in the replica region when state uses SSE-KMS.",
       "default": ""
+    },
+    "github_subject_prefix": {
+      "type": "string",
+      "description": "Exact OIDC subject prefix that GitHub issues for this repository, for example repo:owner@123/name@456. Leave it empty only for repositories that still use the older repo:owner/name format.",
+      "default": ""
     }
   }
 }

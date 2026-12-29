@@ -15,6 +15,7 @@ module "identity" {
   account_id               = var.account_id
   region                   = var.region
   github_repository        = var.github_repository
+  github_subject_prefix    = var.github_subject_prefix
   github_branch            = var.github_branch
   deploy_environment       = var.deploy_environment
   existing_provider_arn    = var.existing_provider_arn
@@ -33,4 +34,8 @@ output "state_bucket" {
 output "github_role_arns" {
   description = "Copy to GitHub plan and deployment role variables."
   value       = module.identity.role_arns
+}
+output "github_subjects" {
+  description = "Exact OIDC subject that each role trusts."
+  value       = module.identity.subjects
 }

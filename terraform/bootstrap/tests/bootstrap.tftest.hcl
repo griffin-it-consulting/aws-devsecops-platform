@@ -33,3 +33,33 @@ run "separate_roles_and_state" {
     error_message = "The bootstrap must provide the protected state bucket."
   }
 }
+
+run "older_subject_format" {
+  command = plan
+  assert {
+    condition     = output.github_subjects.plan == "repo:example/platform:ref:refs/heads/main" && output.github_subjects.deploy == "repo:example/platform:environment:production"
+    error_message = "Without a prefix the trust policy must use the older subject format."
+  }
+}
+
+run "immutable_subject_format" {
+  command = plan
+  variables {
+    github_subject_prefix = "repo:example@1234/platform@5678"
+  }
+  assert {
+    condition     = output.github_subjects.plan == "repo:example@1234/platform@5678:ref:refs/heads/main" && output.github_subjects.deploy == "repo:example@1234/platform@5678:environment:production"
+    error_message = "The trust policy must use the exact immutable subject."
+  }
+}
+
+run "subject_from_another_repository_is_rejected" {
+  command = plan
+  module { source = "../modules/iam-oidc" }
+  variables {
+    github_branch         = "main"
+    state_bucket_arn      = "arn:aws:s3:::platform-example-state"
+    github_subject_prefix = "repo:intruder@1234/platform@5678"
+  }
+  expect_failures = [aws_iam_role.github]
+}

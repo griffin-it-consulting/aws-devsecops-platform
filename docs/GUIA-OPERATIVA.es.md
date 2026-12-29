@@ -19,7 +19,7 @@ Ejecuta `install --into RUTA --dry-run` y revisa los ficheros propuestos antes d
 
 El dueño de la cuenta debe configurar el estado y los roles OIDC, definir un entorno protegido en GitHub y autorizar la cuenta, rama y región. Activa primero ECR. Una vez que exista un digest firmado, puedes activar ECS e indicar el digest, subredes privadas y una clave KMS compatible con CloudWatch Logs. La ruta con VPC nueva requiere un destino aprobado para los registros de flujo. El ALB público también exige habilitar el WAF administrado de forma explícita, un grupo de registros WAF, un certificado ACM, CIDR de origen y un bucket de registros del ALB.
 
-La aprobación debe corresponder al plan guardado que se va a aplicar. La CLI valida el hash y el contexto. El fallo de una revisión o una sustitución de recursos devuelve un error. El rollback de aplicación restaura una revisión ECS aprobada con imagen firmada. Para recuperar infraestructura, revisa el estado y solicita un plan nuevo. [Despliegue autorizado](DEPLOYMENT.md) · [Operación y recuperación](OPERATIONS.md)
+La aprobación debe corresponder al plan guardado que se va a aplicar. La CLI valida el hash y el contexto. El fallo de una revisión o una sustitución de recursos devuelve un error. El rollback de aplicación restaura una revisión ECS aprobada con imagen firmada. Para recuperar infraestructura, revisa el estado y solicita un plan nuevo. [Despliegue y reversión desde GitHub](GITHUB-OIDC.es.md) · [Despliegue autorizado](DEPLOYMENT.md) · [Operación y recuperación](OPERATIONS.md)
 
 ## Evidencia, costos y distribución
 
