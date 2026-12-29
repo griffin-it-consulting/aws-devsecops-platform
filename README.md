@@ -24,7 +24,9 @@ WAF evaluates requests at the load balancer. The manual test used a temporary ce
 
 ## Tested in AWS
 
-[![CloudShell shows a normal request with 200, a simulated malicious one with 403 and a TLS 1.3 connection](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell shows a normal request with 200, a simulated malicious one with 403 and a TLS 1.3 connection](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+
+[4K enlargement](assets/aws-test-4k/02-cortafuegos-bloquea.png) · [All screenshots (7)](docs/DETAILS.md#aws-4k)
 
 One container, 43 resources created and 43 deleted. The certificate was temporary and self-signed. [Record](docs/VALIDATION.md#aws-test--2026-12-26) · [Other screenshots](docs/DETAILS.md#tested-in-aws)
 

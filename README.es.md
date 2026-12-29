@@ -24,7 +24,9 @@ WAF evalúa las solicitudes en el balanceador. La prueba manual usó un certific
 
 ## Probada en AWS
 
-[![CloudShell muestra una petición normal con 200, una maliciosa simulada con 403 y conexión TLS 1.3](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell muestra una petición normal con 200, una maliciosa simulada con 403 y conexión TLS 1.3](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+
+[Ampliación 4K](assets/aws-test-4k/02-cortafuegos-bloquea.png) · [Todas las capturas (7)](docs/DETALLES.es.md#aws-4k)
 
 Un contenedor, 43 recursos creados y 43 borrados. El certificado era temporal y autofirmado. [Registro](docs/VALIDATION.md#aws-test--2026-12-26) · [Otras capturas](docs/DETALLES.es.md#probada-en-aws)
 
