@@ -32,6 +32,7 @@ Customer-managed KMS keys stayed scheduled for deletion for seven days, the mini
 
 | Date | Where | Result |
 |---|---|---|
+| 29 December 2026 | Windows, local | 17 Python tests, four Terraform mock tests of the bootstrap and the repository check passed, after changing the OIDC trust and the rollback. The other Terraform roots did not change and were not run again. No workflow was run against AWS |
 | 25 December 2026 | GitHub Actions, Linux and Windows | [Checks](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388035) passed: the same as on 24 December. `scripts/install.sh` also completed on a clean Ubuntu runner |
 | 25 December 2026 | GitHub Actions, Linux | [Security gates](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51781388033) passed: the same as on 24 December. The sample container also started with a read-only filesystem, answered `/health` and stopped |
 | 24 December 2026 | GitHub Actions, Linux and Windows | [Checks](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/runs/51613916069) passed: 12 Python tests, configuration, linting, Terraform mock tests and policy tests |
