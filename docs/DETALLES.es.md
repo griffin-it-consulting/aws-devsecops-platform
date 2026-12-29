@@ -87,7 +87,7 @@ Estas comprobaciones no despliegan recursos. La captura de CloudShell correspond
 
 ## Arquitectura
 
-![Aplicación de muestra · despliegue manual. HTTPS → ALB + AWS WAF → ECS Fargate. Control de acceso · solicitud de prueba. Cliente de prueba → AWS WAF → HTTP 403.](../assets/architecture-es.svg)
+![La entrega con OIDC sigue a las pruebas de GitHub. En la prueba manual, WAF filtró HTTPS en el balanceador antes de la tarea privada.](../assets/architecture-es.svg)
 
 **¿Qué validó el despliegue manual?** La prueba comparó dos solicitudes contra el mismo balanceador. El certificado era temporal y autofirmado. La entrega por GitHub Actions sigue pendiente.
 
