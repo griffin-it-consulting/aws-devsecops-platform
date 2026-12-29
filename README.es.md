@@ -16,13 +16,13 @@
 
 ```mermaid
 flowchart TB
-    C[Cambio] --> T[Pruebas] --> S[Análisis de código, secretos, Terraform e imagen]
-    S -.-> O[OIDC, sin claves guardadas]
-    O -.-> F[Firma y publicación] -.-> P[Plan aprobado] -.-> E
+    C["Cambio"] --> T["Pruebas"] --> S["Análisis de<br/>código,<br/>secretos,<br/>Terraform e<br/>imagen"]
+    S -.-> O["OIDC, sin<br/>claves<br/>guardadas"]
+    O -.-> F["Firma y<br/>publicación"] -.-> P["Plan aprobado"] -.-> E
     subgraph AWS[Desplegado a mano el 26 dic 2026]
-        W[WAF] --> B[Balanceador HTTPS] --> E[ECS Fargate]
+        W["WAF"] --> B["Balanceador<br/>HTTPS"] --> E["ECS Fargate"]
     end
-    E -.->|si falla| R[Volver a la versión anterior]
+    E -.->|si falla| R["Volver a la<br/>versión<br/>anterior"]
     classDef listo stroke-dasharray: 5 5
     class O,F,P,R listo
 ```
