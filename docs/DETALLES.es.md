@@ -10,7 +10,7 @@ La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó e
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-<p><a href="../assets/aws-test/02-cortafuegos-bloquea.png">
+<p><a href="../assets/aws-test-4k/02-cortafuegos-bloquea.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-es.svg">
     <img src="../assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · AWS WAF · 403 solicitud bloqueada. Solicitud normal HTTP 200. Host simulado HTTP 403. Conexión HTTPS TLS 1.3.">
@@ -19,24 +19,40 @@ La aplicación respondió **HTTP 200** a la solicitud normal. AWS WAF bloqueó e
 
 [Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### Capturas de AWS en 4K
+
+Las ampliaciones tienen 3840 píxeles de ancho y conservan la proporción y el encuadre mediante interpolación Lanczos, sin IA generativa. Para verificar el contenido, consulta el PNG original.
+
+| Captura | PNG original | Ampliación 4K |
+| --- | --- | --- |
+| Despliegue y comprobaciones | [1305 × 755](../assets/aws-test/01-despliegue.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue.png) |
+| CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3. | [1305 × 755](../assets/aws-test/02-cortafuegos-bloquea.png) | [3840 × 2222](../assets/aws-test-4k/02-cortafuegos-bloquea.png) |
+| Servicio de ECS | [1305 × 755](../assets/aws-test/03-servicio-ecs.png) | [3840 × 2222](../assets/aws-test-4k/03-servicio-ecs.png) |
+| Configuración de AWS WAF | [1305 × 755](../assets/aws-test/04-cortafuegos-waf.png) | [3840 × 2222](../assets/aws-test-4k/04-cortafuegos-waf.png) |
+| Balanceadores. También aparece la demostración Container | [1305 × 755](../assets/aws-test/05-balanceador.png) | [3840 × 2222](../assets/aws-test-4k/05-balanceador.png) |
+| Imagen en ECR | [1305 × 755](../assets/aws-test/06-imagen-en-ecr.png) | [3840 × 2222](../assets/aws-test-4k/06-imagen-en-ecr.png) |
+| Retiro de recursos y comprobaciones finales | [1305 × 755](../assets/aws-test/07-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>Ver las 7 capturas originales</b></summary>
 
 **01 · Respuestas HTTP y versión de TLS**
 
-[![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](../assets/aws-test/02-cortafuegos-bloquea.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell muestra las respuestas 200 y 403 y una conexión TLS 1.3.](../assets/aws-test/02-cortafuegos-bloquea.png)](../assets/aws-test-4k/02-cortafuegos-bloquea.png)
 
 [PNG · 1305 × 755](../assets/aws-test/02-cortafuegos-bloquea.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform)
 
 **02 · Configuración de AWS WAF**
 
-[![Configuración de AWS WAF](../assets/aws-test/04-cortafuegos-waf.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/04-cortafuegos-waf.png)
+[![Configuración de AWS WAF](../assets/aws-test/04-cortafuegos-waf.png)](../assets/aws-test-4k/04-cortafuegos-waf.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-cortafuegos-waf.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/2)
 
 **03 · Despliegue y comprobaciones**
 
-[![Despliegue y comprobaciones](../assets/aws-test/01-despliegue.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/01-despliegue.png)
+[![Despliegue y comprobaciones](../assets/aws-test/01-despliegue.png)](../assets/aws-test-4k/01-despliegue.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-devsecops-platform/3)
 

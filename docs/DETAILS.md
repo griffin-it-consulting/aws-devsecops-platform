@@ -10,7 +10,7 @@ The application returned **HTTP 200** for a normal request. AWS WAF blocked the 
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`9936fc5`](https://github.com/griffin-it-consulting/aws-devsecops-platform/commit/9936fc5e3854c27541473a690b093395ea8248ee)
 
-<p><a href="../assets/aws-test/02-cortafuegos-bloquea.png">
+<p><a href="../assets/aws-test-4k/02-cortafuegos-bloquea.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-en.svg">
     <img src="../assets/evidence-en.svg" width="100%" alt="Test summary · AWS WAF · 403 request blocked. Normal request HTTP 200. Spoofed Host HTTP 403. HTTPS connection TLS 1.3.">
@@ -19,24 +19,40 @@ The application returned **HTTP 200** for a normal request. AWS WAF blocked the 
 
 [Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### AWS screenshots in 4K
+
+Enlarged to 3840 pixels wide using Lanczos interpolation. The original proportions and full frame are preserved. No generative AI was used. For source verification, use the original PNG.
+
+| Screenshot | Original PNG | 4K enlargement |
+| --- | --- | --- |
+| Deployment checks | [1305 × 755](../assets/aws-test/01-despliegue.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue.png) |
+| CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection. | [1305 × 755](../assets/aws-test/02-cortafuegos-bloquea.png) | [3840 × 2222](../assets/aws-test-4k/02-cortafuegos-bloquea.png) |
+| ECS service | [1305 × 755](../assets/aws-test/03-servicio-ecs.png) | [3840 × 2222](../assets/aws-test-4k/03-servicio-ecs.png) |
+| AWS WAF configuration | [1305 × 755](../assets/aws-test/04-cortafuegos-waf.png) | [3840 × 2222](../assets/aws-test-4k/04-cortafuegos-waf.png) |
+| Load balancers. It also shows the Container demonstration | [1305 × 755](../assets/aws-test/05-balanceador.png) | [3840 × 2222](../assets/aws-test-4k/05-balanceador.png) |
+| Image in ECR | [1305 × 755](../assets/aws-test/06-imagen-en-ecr.png) | [3840 × 2222](../assets/aws-test-4k/06-imagen-en-ecr.png) |
+| Resource cleanup and final checks | [1305 × 755](../assets/aws-test/07-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>View all 7 original screenshots</b></summary>
 
 **01 · HTTP responses and TLS version**
 
-[![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](../assets/aws-test/02-cortafuegos-bloquea.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/02-cortafuegos-bloquea.png)
+[![CloudShell shows HTTP 200 and 403 responses and a TLS 1.3 connection.](../assets/aws-test/02-cortafuegos-bloquea.png)](../assets/aws-test-4k/02-cortafuegos-bloquea.png)
 
 [PNG · 1305 × 755](../assets/aws-test/02-cortafuegos-bloquea.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform)
 
 **02 · AWS WAF configuration**
 
-[![AWS WAF configuration](../assets/aws-test/04-cortafuegos-waf.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/04-cortafuegos-waf.png)
+[![AWS WAF configuration](../assets/aws-test/04-cortafuegos-waf.png)](../assets/aws-test-4k/04-cortafuegos-waf.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-cortafuegos-waf.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/2)
 
 **03 · Deployment checks**
 
-[![Deployment checks](../assets/aws-test/01-despliegue.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-devsecops-platform/main/assets/aws-test/01-despliegue.png)
+[![Deployment checks](../assets/aws-test/01-despliegue.png)](../assets/aws-test-4k/01-despliegue.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-devsecops-platform/3)
 
