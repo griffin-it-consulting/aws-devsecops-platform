@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       task_definition:
+        description: Task definition ARN, or "previous" for the revision before the current one
         required: true
+        default: previous
         type: string
 permissions:
   contents: read
@@ -65,4 +67,10 @@ jobs:
         env:
           ACCOUNT: ${{ steps.config.outputs.account }}
           TASK_DEFINITION: ${{ inputs.task_definition }}
-        run: python -m devsecops rollback --config "$RUNNER_TEMP/deployment.yaml" --confirm-account "$ACCOUNT" --task-definition "$TASK_DEFINITION" --approve-rollback
+        run: |
+          python -m devsecops rollback --config "$RUNNER_TEMP/deployment.yaml" --confirm-account "$ACCOUNT" --task-definition "$TASK_DEFINITION" --approve-rollback > "$RUNNER_TEMP/rollback.json"
+          {
+            printf '### Restored revision\n\n```json\n'
+            sed "s/$ACCOUNT/<account>/g" "$RUNNER_TEMP/rollback.json"
+            printf '```\n\nSet `infrastructure.image_digest` to `set_image_digest` before the next plan. Otherwise Terraform deploys the newer image again.\n'
+          } >> "$GITHUB_STEP_SUMMARY"

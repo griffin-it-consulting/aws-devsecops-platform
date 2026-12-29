@@ -221,9 +221,25 @@ class Cloud:
         self.terraform("apply", "-input=false", "-no-color", "-lock-timeout=2m", str(path))
         return self.ensure_ecs_stable(image) if ecs else {"workload": self.name, "status": "applied"}
 
+    def previous_revision(self) -> str:
+        """Return the newest active revision older than the one the service runs."""
+        status = self.aws("ecs", "describe-services", "--cluster", self.name, "--services", self.name)
+        if status.get("failures") or len(status.get("services", [])) != 1:
+            raise PlatformError("The configured ECS service could not be verified.")
+        current = int(status["services"][0]["taskDefinition"].rsplit(":", 1)[1])
+        listed = self.aws("ecs", "list-task-definitions", "--family-prefix", self.name, "--status", "ACTIVE")
+        prefix = f"arn:aws:ecs:{self.region}:{self.account}:task-definition/{self.name}:"
+        older = [int(arn[len(prefix):]) for arn in listed.get("taskDefinitionArns", [])
+                 if arn.startswith(prefix) and int(arn[len(prefix):]) < current]
+        if not older:
+            raise PlatformError("There is no earlier active revision to restore.")
+        return f"{prefix}{max(older)}"
+
     def rollback(self, task_definition: str) -> dict:
         if not self.cfg["infrastructure"]["enable_ecs"]:
             raise PlatformError("The ECS runtime is disabled.")
+        if task_definition == "previous":
+            task_definition = self.previous_revision()
         pattern = rf"arn:aws:ecs:{re.escape(self.region)}:{self.account}:task-definition/{re.escape(self.name)}:[1-9][0-9]*"
         if not re.fullmatch(pattern, task_definition):
             raise PlatformError("Rollback requires a task revision ARN from the configured family.")
@@ -232,7 +248,9 @@ class Cloud:
         self.verify_image(image)
         self.aws("ecs", "update-service", "--cluster", self.name, "--service", self.name,
                  "--task-definition", task_definition)
-        return self.ensure_ecs_stable(image)
+        restored = self.ensure_ecs_stable(image)
+        # Terraform still holds the newer digest: the next plan would undo the rollback.
+        return {**restored, "set_image_digest": image.rsplit("@", 1)[1]}
 
 
 def dispatch(cfg: dict, args) -> dict | None:

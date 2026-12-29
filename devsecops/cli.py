@@ -14,6 +14,7 @@ from .common import ROOT, PlatformError, json_bytes, workspace_path, write_atomi
 COMMANDS = {
     "install": "Install hash-locked Python dependencies or integrate into a Git worktree",
     "configure": "Initialize, validate and render the central YAML configuration",
+    "bootstrap-inputs": "Render OIDC role policies and Terraform bootstrap inputs without calling AWS",
     "preflight": "Inspect local dependencies and compatibility",
     "validate": "Run configuration and local tests",
     "scan": "Execute the required security gates",
@@ -44,8 +45,16 @@ def parser() -> argparse.ArgumentParser:
         if name == "deploy":
             cmd.add_argument("--approve-plan")
         if name == "rollback":
-            cmd.add_argument("--task-definition", required=True)
+            cmd.add_argument("--task-definition", required=True,
+                             help="Task definition ARN, or 'previous' for the revision before the current one.")
             cmd.add_argument("--approve-rollback", action="store_true")
+        if name == "bootstrap-inputs":
+            cmd.add_argument("--subject-prefix", required=True,
+                             help="sub_claim_prefix reported by the GitHub API for this repository.")
+            cmd.add_argument("--permissions-boundary-arn", required=True)
+            cmd.add_argument("--access-logs-bucket", required=True)
+            cmd.add_argument("--existing-provider-arn", default="")
+            cmd.add_argument("--output", type=Path, default=ROOT / ".platform/bootstrap")
         if name in {"scan", "publish"}:
             cmd.add_argument("--image", required=name == "publish", default="")
         if name == "publish":
@@ -152,6 +161,13 @@ def operate(args) -> int:
         return has_errors(rows, args.strict)
     cfg = configuration(args)
     if args.command == "configure":
+        return 0
+    if args.command == "bootstrap-inputs":
+        from .identity import write_inputs
+        for path in write_inputs(cfg, args.output, subject_prefix=args.subject_prefix,
+                                 boundary=args.permissions_boundary_arn, logs_bucket=args.access_logs_bucket,
+                                 provider=args.existing_provider_arn):
+            print(path)
         return 0
     if args.command in CLOUD:
         from .deployment import dispatch

@@ -7,10 +7,12 @@ resource "aws_iam_openid_connect_provider" "github" {
 
 locals {
   provider_arn = var.existing_provider_arn == "" ? aws_iam_openid_connect_provider.github[0].arn : var.existing_provider_arn
+  # Repositories created since mid-2026 get immutable owner and repository IDs in the subject.
+  subject_prefix = var.github_subject_prefix == "" ? "repo:${var.github_repository}" : var.github_subject_prefix
   subjects = {
-    plan    = "repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"
-    deploy  = "repo:${var.github_repository}:environment:${var.deploy_environment}"
-    publish = "repo:${var.github_repository}:environment:${var.deploy_environment}"
+    plan    = "${local.subject_prefix}:ref:refs/heads/${var.github_branch}"
+    deploy  = "${local.subject_prefix}:environment:${var.deploy_environment}"
+    publish = "${local.subject_prefix}:environment:${var.deploy_environment}"
   }
   state_arn = "${var.state_bucket_arn}/${var.state_key}"
 }
@@ -47,6 +49,10 @@ resource "aws_iam_role" "github" {
     precondition {
       condition     = !strcontains(each.value, "*") && !strcontains(each.value, "?")
       error_message = "Exact GitHub subjects are required."
+    }
+    precondition {
+      condition     = replace(local.subject_prefix, "/@[0-9]+/", "") == "repo:${var.github_repository}"
+      error_message = "The subject prefix must belong to github_repository."
     }
   }
 }
@@ -103,4 +109,8 @@ resource "aws_iam_role_policy" "publish" {
 output "role_arns" {
   description = "GitHub plan, deploy and artifact publisher role ARNs."
   value       = { for key, role in aws_iam_role.github : key => role.arn }
+}
+output "subjects" {
+  description = "Exact OIDC subject that each role trusts."
+  value       = local.subjects
 }

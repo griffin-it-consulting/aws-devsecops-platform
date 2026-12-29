@@ -15,7 +15,7 @@ CLI codes are 0 for success, 1 for a failing or strict-mode skipped check, 2 for
 
 ## Application rollback
 
-Record the known-good task definition ARN and signed image digest in release records. During an incident, dispatch the protected **Restore a signed ECS revision** workflow or use `rollback --task-definition ARN --approve-rollback --confirm-account ACCOUNT` with an approved temporary role. Verification checks the account, region, task family, configured ECR repository, Sigstore signing identity, SBOM attestation and stable ECS primary deployment. Keep the relevant task revision available and signed image in ECR. Reconcile the desired configuration with the restored digest and review a new infrastructure plan after the incident.
+Record the known-good task definition ARN and signed image digest in release records. During an incident, dispatch the protected **Restore a signed ECS revision** workflow with its default `previous` or an exact ARN ([guide](GITHUB-OIDC.md#4-roll-back)), or use `rollback --task-definition ARN --approve-rollback --confirm-account ACCOUNT` with an approved temporary role. Verification checks the account, region, task family, configured ECR repository, Sigstore signing identity, SBOM attestation and stable ECS primary deployment. Keep the relevant task revision available and signed image in ECR. Reconcile the desired configuration with the restored digest and review a new infrastructure plan after the incident.
 
 ## Infrastructure recovery
 
