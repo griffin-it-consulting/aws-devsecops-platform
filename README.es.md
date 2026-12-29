@@ -15,7 +15,7 @@
 ## Del código al servicio
 
 ```mermaid
-flowchart LR
+flowchart TB
     C[Cambio] --> T[Pruebas] --> S[Análisis de código, secretos, Terraform e imagen]
     S -.-> O[OIDC, sin claves guardadas]
     O -.-> F[Firma y publicación] -.-> P[Plan aprobado] -.-> E

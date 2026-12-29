@@ -15,7 +15,7 @@
 ## From code to service
 
 ```mermaid
-flowchart LR
+flowchart TB
     C[Change] --> T[Tests] --> S[Code, secret, Terraform and image scans]
     S -.-> O[OIDC, no stored keys]
     O -.-> F[Sign and publish] -.-> P[Approved plan] -.-> E
