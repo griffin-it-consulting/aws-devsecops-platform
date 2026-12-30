@@ -24,9 +24,28 @@ WAF evaluates requests at the load balancer. The manual test used a temporary ce
 
 ## Tested in AWS
 
-[![CloudShell shows a normal request with 200, a simulated malicious one with 403 and a TLS 1.3 connection](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+[![CloudShell shows a normal request with 200, a simulated malicious one with 403 and a TLS 1.3 connection](assets/evidence-1920/02-cortafuegos-bloquea.png)](assets/evidence-full-hd/02-cortafuegos-bloquea.png)
 
-[4K enlargement](assets/aws-test-4k/02-cortafuegos-bloquea.png) · [All screenshots (7)](docs/DETAILS.md#aws-4k)
+[Full HD · 1920 × 1080](assets/evidence-full-hd/02-cortafuegos-bloquea.png) · [No margins](assets/evidence-1920/02-cortafuegos-bloquea.png) · [Original](assets/aws-test/02-cortafuegos-bloquea.png) · [4K](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+
+<details>
+<summary>View all 7 screenshots and resolutions</summary>
+
+The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
+
+| Screenshot | Full HD | No margins | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · AWS WAF request filtering | [Full HD](assets/evidence-full-hd/02-cortafuegos-bloquea.png) | [1920 × 1111](assets/evidence-1920/02-cortafuegos-bloquea.png) | [Original](assets/aws-test/02-cortafuegos-bloquea.png) | [4K](assets/aws-test-4k/02-cortafuegos-bloquea.png) |
+| 02 · Web access control | [Full HD](assets/evidence-full-hd/04-cortafuegos-waf.png) | [1920 × 1111](assets/evidence-1920/04-cortafuegos-waf.png) | [Original](assets/aws-test/04-cortafuegos-waf.png) | [4K](assets/aws-test-4k/04-cortafuegos-waf.png) |
+| 03 · Deployment checks | [Full HD](assets/evidence-full-hd/01-despliegue.png) | [1920 × 1111](assets/evidence-1920/01-despliegue.png) | [Original](assets/aws-test/01-despliegue.png) | [4K](assets/aws-test-4k/01-despliegue.png) |
+| 04 · Container service | [Full HD](assets/evidence-full-hd/03-servicio-ecs.png) | [1920 × 1111](assets/evidence-1920/03-servicio-ecs.png) | [Original](assets/aws-test/03-servicio-ecs.png) | [4K](assets/aws-test-4k/03-servicio-ecs.png) |
+| 05 · HTTPS load balancer | [Full HD](assets/evidence-full-hd/05-balanceador.png) | [1920 × 1111](assets/evidence-1920/05-balanceador.png) | [Original](assets/aws-test/05-balanceador.png) | [4K](assets/aws-test-4k/05-balanceador.png) |
+| 06 · Published image | [Full HD](assets/evidence-full-hd/06-imagen-en-ecr.png) | [1920 × 1111](assets/evidence-1920/06-imagen-en-ecr.png) | [Original](assets/aws-test/06-imagen-en-ecr.png) | [4K](assets/aws-test-4k/06-imagen-en-ecr.png) |
+| 07 · Infrastructure cleanup | [Full HD](assets/evidence-full-hd/07-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/07-eliminado-y-comprobado.png) | [Original](assets/aws-test/07-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
+[Test archive](docs/DETAILS.md#aws-4k)
+
+</details>
 
 One container, 43 resources created and 43 deleted. The certificate was temporary and self-signed. [Record](docs/VALIDATION.md#aws-test--2026-12-26) · [Other screenshots](docs/DETAILS.md#tested-in-aws)
 

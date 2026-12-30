@@ -24,9 +24,28 @@ WAF evalúa las solicitudes en el balanceador. La prueba manual usó un certific
 
 ## Probada en AWS
 
-[![CloudShell muestra una petición normal con 200, una maliciosa simulada con 403 y conexión TLS 1.3](assets/aws-test/02-cortafuegos-bloquea.png)](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+[![CloudShell muestra una petición normal con 200, una maliciosa simulada con 403 y conexión TLS 1.3](assets/evidence-1920/02-cortafuegos-bloquea.png)](assets/evidence-full-hd/02-cortafuegos-bloquea.png)
 
-[Ampliación 4K](assets/aws-test-4k/02-cortafuegos-bloquea.png) · [Todas las capturas (7)](docs/DETALLES.es.md#aws-4k)
+[Full HD · 1920 × 1080](assets/evidence-full-hd/02-cortafuegos-bloquea.png) · [Sin márgenes](assets/evidence-1920/02-cortafuegos-bloquea.png) · [Original](assets/aws-test/02-cortafuegos-bloquea.png) · [4K](assets/aws-test-4k/02-cortafuegos-bloquea.png)
+
+<details>
+<summary>Ver las 7 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original | 4K |
+| --- | --- | --- | --- | --- |
+| 01 · Filtrado de solicitudes con AWS WAF | [Full HD](assets/evidence-full-hd/02-cortafuegos-bloquea.png) | [1920 × 1111](assets/evidence-1920/02-cortafuegos-bloquea.png) | [Original](assets/aws-test/02-cortafuegos-bloquea.png) | [4K](assets/aws-test-4k/02-cortafuegos-bloquea.png) |
+| 02 · Control de acceso web | [Full HD](assets/evidence-full-hd/04-cortafuegos-waf.png) | [1920 × 1111](assets/evidence-1920/04-cortafuegos-waf.png) | [Original](assets/aws-test/04-cortafuegos-waf.png) | [4K](assets/aws-test-4k/04-cortafuegos-waf.png) |
+| 03 · Comprobaciones del despliegue | [Full HD](assets/evidence-full-hd/01-despliegue.png) | [1920 × 1111](assets/evidence-1920/01-despliegue.png) | [Original](assets/aws-test/01-despliegue.png) | [4K](assets/aws-test-4k/01-despliegue.png) |
+| 04 · Servicio de contenedores | [Full HD](assets/evidence-full-hd/03-servicio-ecs.png) | [1920 × 1111](assets/evidence-1920/03-servicio-ecs.png) | [Original](assets/aws-test/03-servicio-ecs.png) | [4K](assets/aws-test-4k/03-servicio-ecs.png) |
+| 05 · Balanceador HTTPS | [Full HD](assets/evidence-full-hd/05-balanceador.png) | [1920 × 1111](assets/evidence-1920/05-balanceador.png) | [Original](assets/aws-test/05-balanceador.png) | [4K](assets/aws-test-4k/05-balanceador.png) |
+| 06 · Imagen publicada | [Full HD](assets/evidence-full-hd/06-imagen-en-ecr.png) | [1920 × 1111](assets/evidence-1920/06-imagen-en-ecr.png) | [Original](assets/aws-test/06-imagen-en-ecr.png) | [4K](assets/aws-test-4k/06-imagen-en-ecr.png) |
+| 07 · Retiro de infraestructura | [Full HD](assets/evidence-full-hd/07-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/07-eliminado-y-comprobado.png) | [Original](assets/aws-test/07-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/07-eliminado-y-comprobado.png) |
+
+[Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
+
+</details>
 
 Un contenedor, 43 recursos creados y 43 borrados. El certificado era temporal y autofirmado. [Registro](docs/VALIDATION.md#aws-test--2026-12-26) · [Otras capturas](docs/DETALLES.es.md#probada-en-aws)
 
