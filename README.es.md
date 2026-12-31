@@ -2,7 +2,7 @@
 
 # Entrega de contenedores con controles de seguridad en GitHub Actions
 
-[English](README.md) · [![Pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml) [![Seguridad](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/security.yml)
+[English](README.md) · **Español** · [Portafolio AWS](https://griffin-it-consulting.github.io/?lang=es#projects) · [![Pruebas](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/ci.yml) [![Seguridad](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-devsecops-platform/actions/workflows/security.yml)
 
 - **Problema:** llevar un cambio de código hasta AWS sin claves permanentes y sin publicar una imagen que nadie revisó.
 - **Qué construí:** flujos de GitHub que analizan, firman, despliegan y revierten, y la infraestructura que los recibe.
@@ -79,14 +79,24 @@ El código se puede leer y evaluar. [Otros usos requieren acuerdo](LICENSE).
 ---
 
 <a name="credenciales"></a>
+<div align="center">
+<p><strong>Emanuel G. Michea</strong><br>Ingeniero de nube</p>
+<table>
+  <tr>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" width="54" height="54" alt=""><br><sub>AWS Certified<br>Developer Associate</sub></a>
+    </td>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" width="54" height="54" alt=""><br><sub>CompTIA<br>Security+ ce</sub></a>
+    </td>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" width="54" height="54" alt=""><br><sub>AMD ROCm<br>Certified Associate</sub></a>
+    </td>
+  </tr>
+</table>
 <p>
-  <strong>Emanuel G. Michea</strong> &nbsp;·&nbsp; <sub>Cloud Engineer</sub><br>
-  <sub>
-    <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AWS Certified Developer – Associate</a><br>
-    <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" height="30" width="30" align="middle" alt="">&nbsp;CompTIA Security+ ce</a><br>
-    <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AMD ROCm Certified Associate</a>
-  </sub>
+  <a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/"><img src="assets/credentials/linkedin.svg" width="20" align="absmiddle" alt="">&nbsp;LinkedIn</a>
+  &emsp;·&emsp;
+  <a href="mailto:emanuelgm1998@gmail.com"><img src="assets/credentials/email.svg" width="20" align="absmiddle" alt="">&nbsp;Correo</a>
 </p>
-<p>
-  <sub><a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/"><img src="assets/credentials/linkedin.svg" height="22" width="22" align="middle" alt="">&nbsp;LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="mailto:emanuelgm1998@gmail.com"><img src="assets/credentials/email.svg" height="19" width="19" align="middle" alt="">&nbsp;Correo</a></sub>
-</p>
+</div>
