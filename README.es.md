@@ -1,4 +1,4 @@
-<img src="assets/banner.es.png" alt="Entrega de contenedores con controles. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.es.png" alt="Griffin IT Consulting™ · SERIE AWS 02 / 07 · DevSecOps Platform · Entrega segura · GitHub Actions · OIDC · WAF · Emanuel G. Michea" width="100%">
 
 # Entrega de contenedores con controles de seguridad en GitHub Actions
 
