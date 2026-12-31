@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Container delivery with security gates. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 02 / 07 · DevSecOps Platform · Secure delivery · GitHub Actions · OIDC · WAF · Emanuel G. Michea" width="100%">
 
 # Container delivery with security gates in GitHub Actions
 
