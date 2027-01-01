@@ -16,7 +16,9 @@
 
 ![GitHub checks precede a proposed OIDC release. In the manual test, WAF filtered HTTPS at the load balancer before traffic reached a private task.](assets/architecture-en.svg)
 
-WAF evaluates requests at the load balancer. The manual test used a temporary certificate. Automated delivery still needs an end-to-end run.
+**Release and recovery.** WAF filters requests at the load balancer. A separate [rollback workflow](.github/workflows/rollback.yml) verifies the signed image before restoring an ECS revision. After recovery, the team must update the image digest in Terraform or the next deployment could reintroduce the failed release.
+
+**Evidence.** The manual HTTPS test used a temporary certificate. A normal request returned 200 and WAF blocked the test request with 403. The next exercise is to deploy via GitHub OIDC, time the rollback and [check the next plan](docs/OPERATIONS.md#application-rollback) for the restored digest.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](.github/workflows/deploy.yml) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

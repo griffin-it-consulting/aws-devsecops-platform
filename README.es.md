@@ -16,7 +16,9 @@
 
 ![La entrega con OIDC sigue a las pruebas de GitHub. En la prueba manual, WAF filtró HTTPS en el balanceador antes de la tarea privada.](assets/architecture-es.svg)
 
-WAF evalúa las solicitudes en el balanceador. La prueba manual usó un certificado temporal. Falta probar la entrega automática de extremo a extremo.
+**Despliegue y recuperación.** WAF filtra solicitudes en el balanceador. El [flujo de reversión](.github/workflows/rollback.yml) verifica la firma de la imagen antes de restaurar una revisión de ECS. Después, el equipo debe actualizar el digest de la imagen en Terraform para evitar que el siguiente despliegue reinstale la versión fallida.
+
+**Evidencia.** En la prueba manual de HTTPS con un certificado temporal, la solicitud normal devolvió 200 y WAF bloqueó la de prueba con 403. Falta desplegar desde GitHub con OIDC, medir el tiempo de reversión y [verificar el digest restaurado en el siguiente plan](docs/OPERATIONS.md#application-rollback).
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](.github/workflows/deploy.yml) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
